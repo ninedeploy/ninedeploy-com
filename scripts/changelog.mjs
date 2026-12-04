@@ -49,5 +49,6 @@ const complete = releases.map((r) => ({
       items: g.items,
     })),
 }));
-return { total: releases.length, unreleased: bodies.get('Unreleased') ?? '', releases: complete };
+// A section with nothing in it is nothing: the page, its link and the sitemap all test this for truth.
+return { total: releases.length, unreleased: bodies.get('Unreleased')?.trim() ?? '', releases: complete };
 }

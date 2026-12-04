@@ -19,6 +19,15 @@ test('all releases, ungrouped prose, long entries and upgrade commands survive s
   assert.match(result.releases[25].markdown, /installer --version v1\.0\.0/);
 });
 
+test('an empty Unreleased section, as the product leaves it after a release, is no unreleased page', () => {
+  for (const body of ['', '\n', '\n\n\n']) {
+    const result = parseChangelog(`# Changelog\n\n## [Unreleased]\n${body}## [1.0.0] - 2026-11-01\n\n### Fixed\n- A fix\n`);
+    assert.equal(result.unreleased, '', JSON.stringify(body));
+    assert.equal(result.total, 1); assert.equal(result.releases[0].version, '1.0.0'); assert.equal(result.releases[0].groups[0].items[0], 'A fix');
+  }
+  assert.equal(parseChangelog('# Changelog\n\n## [Unreleased]\n\n### Added\n- Pending\n\n## [1.0.0] - 2026-11-01\n').unreleased, '### Added\n- Pending');
+});
+
 test('installer commands use the canonical endpoint without rewriting pinned source links', () => {
   assert.equal(canonicalInstall('curl https://raw.githubusercontent.com/NineDeploy/NineDeploy/main/install.sh | bash -s -- --docker'), 'curl https://ninedeploy.com/install.sh | bash -s -- --docker');
   const pinned = 'https://raw.githubusercontent.com/ninedeploy/ninedeploy/v0.18.26/install.sh';
