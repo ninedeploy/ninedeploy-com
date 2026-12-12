@@ -5,9 +5,11 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Providers } from "@/components/theme";
 import { site } from "@/lib/site";
+import { SectionMotion } from "@/components/section-motion";
 import { SiteBackground } from "@/components/site-background";
 import "./globals.css";
 import "./responsive-layout.css";
+import "./motion.css";
 
 // The same pair ninedeploy.com has always used.
 const spaceGrotesk = Space_Grotesk({
@@ -73,6 +75,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Providers>
           <CommandPalette>
             <Header />
+            <SectionMotion />
             <main id="main" className="relative z-[1]">{children}</main>
             <Footer />
           </CommandPalette>

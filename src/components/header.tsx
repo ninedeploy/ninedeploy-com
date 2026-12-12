@@ -68,7 +68,7 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
+      className={`site-header sticky top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ${
         scrolled || open ? "border-b border-rail bg-bg/80 backdrop-blur-xl" : "border-b border-transparent"
       }`}
     >

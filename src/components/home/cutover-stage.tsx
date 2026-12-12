@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { usePageVisible } from "@/lib/page-visibility";
-import { GitCommitHorizontal, Globe, Route, Bug } from "lucide-react";
+import { GitCommitHorizontal, Globe, Route, Bug, Activity, Pause, Play } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 /*
@@ -54,6 +54,7 @@ const STATUS: Record<SlotState, string> = {
 };
 
 export function CutoverStage() {
+  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const srcRef = useRef<HTMLDivElement>(null);
@@ -62,7 +63,8 @@ export function CutoverStage() {
   const greenRef = useRef<HTMLDivElement>(null);
   const logRef = useRef<HTMLOListElement>(null);
 
-  const inView = useInView(stageRef, { margin: "-10% 0px" });
+  const inView = useInView(sectionRef);
+  const diagramVisible = useInView(stageRef);
   const pageVisible = usePageVisible();
   const reduce = useReducedMotion();
   const [live, setLive] = useState<Lane>("blue");
@@ -71,9 +73,14 @@ export function CutoverStage() {
     blue: { state: "live", commit: "4b1e07c", checks: ["pass", "pass", "pass"] },
     green: { state: "idle", commit: "—", checks: emptyChecks() },
   });
+  const [paused, setPaused] = useState(false);
+  const frozen = paused && !reduce;
+  const running = inView && pageVisible && !frozen;
+  const flow = running && diagramVisible && !reduce;
   const [busy, setBusy] = useState(false);
   // Written by the canvas loop; read by <ServedCount> so the stage itself
   // never re-renders for a counter tick.
+  const packets = useRef<Dot[]>([]);
   const servedRef = useRef({ blue: 0, green: 0 });
   const [logs, setLogs] = useState<LogLine[]>([
     { id: 0, at: "12:00:58", text: "api-blue serving 4b1e07c · healthy", tone: "dim" },
@@ -81,21 +88,46 @@ export function CutoverStage() {
   const deployNo = useRef(47);
   const logId = useRef(1);
   const clock = useRef(12 * 3600 + 58);
-  const alive = useRef(true);
+  const step = useRef<{ remaining: number; resume: () => void } | null>(null);
+  const resumeClock = useRef<(() => void) | null>(null);
   const autoplayed = useRef(false);
 
-  const wait = (ms: number) =>
-    new Promise<void>((resolve, reject) =>
-      setTimeout(() => (alive.current ? resolve() : reject(new Error("unmounted"))), ms),
-    );
+  // Keep the remaining time of a deployment step across pauses and tab changes.
+  const wait = useCallback((ms: number) => new Promise<void>(resolve => {
+    step.current = { remaining: ms, resume: resolve };
+    resumeClock.current?.();
+  }), []);
+
+  useLayoutEffect(() => {
+    if (!running) return;
+    let timer: ReturnType<typeof setTimeout>;
+    let started = 0;
+    const run = () => {
+      const current = step.current;
+      if (!current) return;
+      started = performance.now();
+      timer = setTimeout(() => {
+        step.current = null;
+        current.resume();
+      }, current.remaining);
+    };
+    resumeClock.current = run;
+    run();
+    return () => {
+      clearTimeout(timer);
+      resumeClock.current = null;
+      if (step.current) step.current.remaining = Math.max(0, step.current.remaining - (performance.now() - started));
+    };
+  }, [running]);
 
   const log = useCallback((text: string, tone?: LogLine["tone"]) => {
     clock.current += 1 + Math.floor(Math.random() * 3);
     const c = clock.current;
+    const id = logId.current++;
     const at = [Math.floor(c / 3600), Math.floor((c % 3600) / 60), c % 60]
       .map((n) => String(n).padStart(2, "0"))
       .join(":");
-    setLogs((prev) => [...prev.slice(-30), { id: logId.current++, at, text, tone }]);
+    setLogs((prev) => [...prev.slice(-30), { id, at, text, tone }]);
   }, []);
 
   const patch = (lane: Lane, next: Partial<Slot>) =>
@@ -104,6 +136,7 @@ export function CutoverStage() {
   const deploy = useCallback(
     async (broken: boolean) => {
       if (busy) return;
+      autoplayed.current = true;
       setBusy(true);
       const from = liveRef.current;
       const to = other(from);
@@ -154,30 +187,19 @@ export function CutoverStage() {
           patch(from, { state: "idle", checks: emptyChecks() });
           log(`api-${from} retired after 2s grace · deploy #${n} live · 0 dropped`, "ok");
         }
-      } catch {
-        return;
+      } finally {
+        setBusy(false);
       }
-      setBusy(false);
     },
-    [busy, log],
+    [busy, log, wait],
   );
 
   // One orchestrated moment: the first time the stage is seen, it deploys itself.
   useEffect(() => {
-    if (!inView || !pageVisible || reduce || autoplayed.current) return;
-    const t = setTimeout(() => {
-      autoplayed.current = true;
-      deploy(false);
-    }, 1100);
+    if (!flow || autoplayed.current) return;
+    const t = setTimeout(() => deploy(false), 1100);
     return () => clearTimeout(t);
-  }, [inView, pageVisible, reduce, deploy]);
-
-  useEffect(() => {
-    alive.current = true;
-    return () => {
-      alive.current = false;
-    };
-  }, []);
+  }, [flow, deploy]);
 
   useEffect(() => {
     const el = logRef.current;
@@ -214,8 +236,8 @@ export function CutoverStage() {
     const ro = r(routerRef.current);
     const bl = r(blueRef.current);
     const gr = r(greenRef.current);
-    // Same test as the grid's min-[720px] breakpoint, so wires match the layout.
-    const vertical = !window.matchMedia("(min-width: 720px)").matches;
+    // Same test as the grid's min-[800px] breakpoint, so wires match the layout.
+    const vertical = !window.matchMedia("(min-width: 800px)").matches;
     anchors.current = vertical
       ? {
           vertical,
@@ -245,14 +267,14 @@ export function CutoverStage() {
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx || !inView || !pageVisible) return;
-    const dots: Dot[] = [];
+    if (!canvas || !ctx || !pageVisible || !diagramVisible) return;
+    const dots = packets.current;
+    if (reduce) dots.length = 0;
     let raf = 0;
     let last = performance.now();
     let spawn = 0;
-    let colors = { blue: "#818cf8", green: "#4ecdc4", rail: "#2d3d58", ink: "#e8eef6" };
-    let colorAge = 1e9;
-    let timer: ReturnType<typeof setTimeout> | undefined;
+    let colors = { blue: "#818cf8", green: "#4ecdc4", rail: "#2d3d58" };
+    let colorsDirty = true;
 
     const readColors = () => {
       const cs = getComputedStyle(document.documentElement);
@@ -260,7 +282,6 @@ export function CutoverStage() {
         blue: cs.getPropertyValue("--blue").trim(),
         green: cs.getPropertyValue("--green").trim(),
         rail: cs.getPropertyValue("--rail-strong").trim(),
-        ink: cs.getPropertyValue("--muted").trim(),
       };
     };
 
@@ -285,21 +306,17 @@ export function CutoverStage() {
     };
 
     const frame = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      const dt = flow ? Math.min(0.05, (now - last) / 1000) : 0;
       last = now;
-      colorAge += dt;
-      if (colorAge > 0.5) {
+      if (colorsDirty) {
         readColors();
-        colorAge = 0;
+        colorsDirty = false;
       }
       const a = anchors.current;
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       ctx.clearRect(0, 0, w, h);
-      if (!a) {
-        raf = requestAnimationFrame(frame);
-        return;
-      }
+      if (!a) return;
       const active = liveRef.current;
 
       // wires
@@ -327,7 +344,7 @@ export function CutoverStage() {
       ctx.setLineDash([]);
 
       // dots
-      if (!reduce) {
+      if (flow) {
         spawn -= dt;
         if (spawn <= 0) {
           dots.push({ t: 0, speed: 0.42 + Math.random() * 0.12, lane: null, wobble: (Math.random() - 0.5) * 6 });
@@ -355,7 +372,21 @@ export function CutoverStage() {
           const [p0, p1, p2, p3] = curve(d.lane!);
           [x, y] = bez(p0, p1, p2, p3, (d.t - 0.5) / 0.5);
         }
-        const c = d.lane ? colors[d.lane] : colors.ink;
+        const c = d.lane ? colors[d.lane] : colors[active];
+        // Draw the tail on the same curve as the packet, including during handoff.
+        const u = Math.max(0, (d.t % .5) * 2 - .09);
+        const [tx, ty] = d.lane
+          ? bez(...curve(d.lane), u)
+          : [a.src[0] + (a.rIn[0] - a.src[0]) * u, a.src[1] + (a.rIn[1] - a.src[1]) * u];
+        const streak = ctx.createLinearGradient(tx, ty, x, y);
+        streak.addColorStop(0, c + "00");
+        streak.addColorStop(1, c);
+        ctx.strokeStyle = streak;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(x, y);
+        ctx.stroke();
         ctx.fillStyle = c;
         ctx.shadowColor = c;
         ctx.shadowBlur = d.lane ? 12 : 0;
@@ -365,102 +396,111 @@ export function CutoverStage() {
         ctx.shadowBlur = 0;
       }
 
-      // With reduced motion nothing moves, so a slow tick is enough to follow cut-overs.
-      if (reduce) timer = setTimeout(() => (raf = requestAnimationFrame(frame)), 300);
-      else raf = requestAnimationFrame(frame);
+      if (flow) raf = requestAnimationFrame(frame);
     };
+    const redraw = () => {
+      if (flow) return;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(frame);
+    };
+    const theme = new MutationObserver(() => { colorsDirty = true; redraw(); });
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    const resize = new ResizeObserver(redraw);
+    if (!flow && stageRef.current) resize.observe(stageRef.current);
     raf = requestAnimationFrame(frame);
     return () => {
       cancelAnimationFrame(raf);
-      clearTimeout(timer);
+      theme.disconnect();
+      resize.disconnect();
     };
-  }, [inView, pageVisible, reduce]);
+  }, [flow, pageVisible, diagramVisible, reduce, live]);
 
   return (
-    <div className="relative">
-      <div
-        ref={stageRef}
-        className="blueprint relative overflow-hidden rounded-[28px] border border-rail bg-panel/70 p-4 shadow-[0_40px_120px_-60px_var(--glow-green)] sm:p-8"
-      >
-        <canvas ref={canvasRef} className="pointer-events-none absolute inset-0" aria-hidden />
-
-        <div className="relative z-10 grid grid-cols-2 gap-x-3 gap-y-14 min-[720px]:grid-cols-[minmax(150px,0.8fr)_minmax(170px,0.9fr)_minmax(220px,1.2fr)] min-[720px]:items-center min-[720px]:gap-x-[clamp(48px,7vw,120px)]">
-          {/* users */}
-          <div className="col-span-2 flex justify-center min-[720px]:col-span-1 min-[720px]:justify-start">
-            <div ref={srcRef} className="w-full max-w-[220px] rounded-2xl border border-rail bg-panel px-4 py-3">
-              <div className="flex items-center gap-2 text-sm font-semibold">
-                <Globe className="size-4 text-muted" /> Your users
-              </div>
-              <p className="mt-1 font-mono text-[11px] text-muted">api.example.com</p>
-            </div>
-          </div>
-
-          {/* router */}
-          <div className="col-span-2 flex justify-center min-[720px]:col-span-1">
-            <div ref={routerRef} className="w-full max-w-[240px] rounded-2xl border border-rail-strong bg-panel px-4 py-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="flex items-center gap-2 text-sm font-semibold">
-                  <Route className="size-4 text-muted" /> Traefik
-                </span>
-                <span className="font-mono text-[11px] text-muted">:443</span>
-              </div>
-              <div className="mt-2 flex items-center gap-2 font-mono text-xs">
-                <span className="text-muted">route →</span>
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.span
-                    key={live}
-                    initial={{ y: 14, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -14, opacity: 0 }}
-                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                    className={live === "blue" ? "font-bold text-blue" : "font-bold text-green"}
-                  >
-                    api-{live}
-                  </motion.span>
-                </AnimatePresence>
-              </div>
-            </div>
-          </div>
-
-          {/* lanes */}
-          <div className="col-span-2 grid grid-cols-2 gap-3 min-[720px]:col-span-1 min-[720px]:grid-cols-1 min-[720px]:gap-16">
-            {(["blue", "green"] as Lane[]).map((lane) => (
-              <Container
-                key={lane}
-                lane={lane}
-                slot={slots[lane]}
-                counts={servedRef}
-                ref={lane === "blue" ? blueRef : greenRef}
-              />
-            ))}
-          </div>
+    <section ref={sectionRef} className="site-container section-space" aria-labelledby="demo-heading" data-field-ignore>
+      <div className="demo-heading">
+        <div>
+          <p className="section-label"><Activity size={16} /> Interactive demo</p>
+          <h2 className="heading mt-3 text-4xl sm:text-5xl" id="demo-heading">Watch traffic switch.</h2>
+          <p className="mt-4 max-w-xl text-muted">Push a commit to the standby container. If a healthcheck fails, the live version keeps serving requests.</p>
+        </div>
+        <div className="demo-controls">
+          <button type="button" disabled={busy || frozen} onClick={() => deploy(false)}>
+            <GitCommitHorizontal size={17} /> Push a commit
+          </button>
+          <button type="button" disabled={busy || frozen} onClick={() => deploy(true)}>
+            <Bug size={16} /> Simulate failure
+          </button>
+          {!reduce && <button type="button" aria-label={paused ? "Resume demo" : "Pause demo"} title={paused ? "Resume demo" : "Pause demo"} onClick={() => setPaused(p => !p)}>
+            {paused ? <Play size={16} /> : <Pause size={16} />}
+          </button>}
         </div>
       </div>
-
-      {/* controls + log */}
-      <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[auto_minmax(0,1fr)]">
-        <div className="flex flex-wrap items-start gap-2 lg:flex-col">
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => deploy(false)}
-            className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-bg transition-all hover:-translate-y-0.5 disabled:translate-y-0 disabled:opacity-40"
-          >
-            <GitCommitHorizontal className="size-4" /> Push a commit
-          </button>
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => deploy(true)}
-            className="inline-flex items-center gap-2 rounded-full border border-pink/60 px-5 py-3 text-sm font-semibold text-pink transition-all hover:-translate-y-0.5 hover:bg-pink/10 disabled:translate-y-0 disabled:opacity-40"
-          >
-            <Bug className="size-4" /> Push a broken one
-          </button>
-          <p className="px-1 pt-1 text-xs text-muted lg:max-w-[200px]" aria-live="polite">
-            {busy ? "Deploy in progress. Watch the requests." : "Try breaking it. Traffic stays where it is."}
-          </p>
+      <div className="demo-console" data-running={flow}>
+        <div className="demo-status">
+          <span className="inline-flex items-center gap-2"><span className="live-beacon" /> api.example.com</span>
+          <span aria-live="polite">{frozen ? "Demo paused" : busy ? "Deploy in progress" : 'Serving · api-' + live}</span>
         </div>
-        <div className="overflow-hidden rounded-2xl border border-rail bg-code text-code-ink">
+        <div
+          ref={stageRef}
+          className="blueprint relative overflow-hidden p-4 sm:p-8"
+        >
+          <canvas ref={canvasRef} className="pointer-events-none absolute inset-0" aria-hidden />
+
+          <div className="relative z-10 grid grid-cols-2 gap-x-3 gap-y-14 min-[800px]:grid-cols-[minmax(150px,0.8fr)_minmax(170px,0.9fr)_minmax(220px,1.2fr)] min-[800px]:items-center min-[800px]:gap-x-[clamp(48px,7vw,120px)]">
+            {/* users */}
+            <div className="col-span-2 flex justify-center min-[800px]:col-span-1 min-[800px]:justify-start">
+              <div ref={srcRef} className="w-full max-w-[220px] rounded-2xl border border-rail bg-panel px-4 py-3">
+                <div className="flex items-center gap-2 text-sm font-semibold">
+                  <Globe className="size-4 text-muted" /> Your users
+                </div>
+                <p className="mt-1 font-mono text-[11px] text-muted">api.example.com</p>
+              </div>
+            </div>
+
+            {/* router */}
+            <div className="col-span-2 flex justify-center min-[800px]:col-span-1">
+              <div ref={routerRef} className="w-full max-w-[240px] rounded-2xl border border-rail-strong bg-panel px-4 py-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="flex items-center gap-2 text-sm font-semibold">
+                    <Route className="size-4 text-muted" /> Traefik
+                  </span>
+                  <span className="font-mono text-[11px] text-muted">:443</span>
+                </div>
+                <div className="mt-2 flex items-center gap-2 font-mono text-xs">
+                  <span className="text-muted">route →</span>
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span
+                      key={live}
+                      initial={{ y: 14, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: -14, opacity: 0 }}
+                      transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                      className={live === "blue" ? "font-bold text-blue" : "font-bold text-green"}
+                    >
+                      api-{live}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
+              </div>
+            </div>
+
+            {/* lanes */}
+            <div className="col-span-2 grid grid-cols-2 gap-3 min-[800px]:col-span-1 min-[800px]:grid-cols-1 min-[800px]:gap-16">
+              {(["blue", "green"] as Lane[]).map((lane) => (
+                <Container
+                  key={lane}
+                  lane={lane}
+                  slot={slots[lane]}
+                  counts={servedRef}
+                  running={flow}
+                  ref={lane === "blue" ? blueRef : greenRef}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="overflow-hidden bg-code text-code-ink">
           <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2.5">
             <span className="size-2.5 rounded-full bg-[#ff5c87]" />
             <span className="size-2.5 rounded-full bg-[#ffb454]" />
@@ -469,7 +509,8 @@ export function CutoverStage() {
           </div>
           <ol
             ref={logRef}
-            className="no-scrollbar h-44 overflow-y-auto px-4 py-3 font-mono text-[12px] leading-6"
+            tabIndex={0}
+            className="h-36 overflow-y-auto px-4 py-3 font-mono text-[12px] leading-6 [overflow-wrap:anywhere]"
             aria-label="Deploy log"
           >
             {logs.map((l) => (
@@ -505,7 +546,7 @@ export function CutoverStage() {
           </ol>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -513,11 +554,13 @@ function Container({
   lane,
   slot,
   counts,
+  running,
   ref,
 }: {
   lane: Lane;
   slot: Slot;
   counts: React.RefObject<Record<Lane, number>>;
+  running: boolean;
   ref: React.Ref<HTMLDivElement>;
 }) {
   const color = lane === "blue" ? "var(--blue)" : "var(--green)";
@@ -559,20 +602,15 @@ function Container({
       </div>
       <div className="mt-2 flex items-center justify-between gap-2 font-mono text-[11px] text-muted">
         <span className="truncate">commit {slot.commit}</span>
-        <ServedCount counts={counts} lane={lane} show={isLive} />
+        <ServedCount running={running} counts={counts} lane={lane} show={isLive} />
       </div>
       <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-bg-2">
         <motion.div
-          className="h-full rounded-full"
+          className="h-full origin-left rounded-full"
           style={{ background: slot.state === "failed" ? "var(--pink)" : color }}
           initial={false}
           animate={{
-            width:
-              slot.state === "building"
-                ? "78%"
-                : slot.state === "idle"
-                  ? "0%"
-                  : "100%",
+            scaleX: slot.state === "building" ? 0.78 : slot.state === "idle" ? 0 : 1,
             opacity: slot.state === "retiring" ? 0.35 : 1,
           }}
           transition={{ duration: slot.state === "building" ? 2.6 : 0.5, ease: [0.2, 0.9, 0.1, 1] }}
@@ -596,14 +634,15 @@ function Container({
 }
 
 /** Requests served by one lane, polled from the canvas loop's ref. */
-function ServedCount({ counts, lane, show }: { counts: React.RefObject<Record<Lane, number>>; lane: Lane; show: boolean }) {
+function ServedCount({ counts, lane, show, running }: { running: boolean; counts: React.RefObject<Record<Lane, number>>; lane: Lane; show: boolean }) {
   const [n, setN] = useState(0);
   useEffect(() => {
+    if (!running) return;
     const t = setInterval(() => {
       const v = counts.current[lane];
       setN((prev) => (prev === v ? prev : v));
     }, 400);
     return () => clearInterval(t);
-  }, [counts, lane]);
+  }, [counts, lane, running]);
   return <span className="hidden tabular-nums sm:inline">{show || n ? `${n.toLocaleString("en")} req` : ""}</span>;
 }

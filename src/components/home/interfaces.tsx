@@ -153,7 +153,7 @@ export function Interfaces() {
                   <Icon className="size-4" />
                   {s.name}
                 </span>
-                {on && !paused && !reduce && (
+                {on && !paused && !reduce && inView && pageVisible && (
                   <motion.span
                     key={`p-${index}`}
                     className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-green"

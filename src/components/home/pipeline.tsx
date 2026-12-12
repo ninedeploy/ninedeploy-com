@@ -61,7 +61,7 @@ function StepCard({ i, step, active }: { i: number; step: (typeof steps)[number]
   const lane = i < 7 ? "var(--blue)" : "var(--green)";
   return (
     <article
-      className={`flex h-full w-[min(78vw,340px)] shrink-0 snap-start flex-col rounded-3xl border bg-panel p-6 transition-colors duration-500 lg:w-[380px] ${
+      data-active={active} className={`pipeline-step flex h-full w-[min(78vw,340px)] shrink-0 snap-start flex-col rounded-3xl border bg-panel p-6 transition-colors duration-500 lg:w-[380px] ${
         active ? "border-rail-strong" : "border-rail"
       }`}
     >
@@ -73,7 +73,7 @@ function StepCard({ i, step, active }: { i: number; step: (typeof steps)[number]
       </div>
       <h3 className="heading mt-6 text-2xl">{step.title}</h3>
       <p className="mt-3 flex-1 leading-relaxed text-muted">{step.text}</p>
-      <p className="mt-6 truncate rounded-xl bg-code px-3 py-2 font-mono text-[12px] text-code-ink">
+      <p className="mt-6 break-words rounded-xl bg-code px-3 py-2 font-mono text-[12px] text-code-ink">
         <span className="text-[#4ecdc4]">→ </span>
         {step.line}
       </p>
@@ -88,7 +88,7 @@ function StepCard({ i, step, active }: { i: number; step: (typeof steps)[number]
  */
 export function Pipeline() {
   return (
-    <section aria-labelledby="pipeline-heading" className="relative">
+    <section aria-label="Deployment pipeline" className="relative">
       <div className="hidden pinned:block">
         <Pinned />
       </div>
@@ -106,8 +106,7 @@ function Intro({ headingId }: { headingId?: string }) {
         What a deploy actually does.
       </h2>
       <p className="mt-4 text-lg text-muted">
-        Triggered by the panel, a webhook, the CLI, a cron job or a template install. Ten stages, and your site stays up
-        through all of them.
+        Follow a Docker deployment from the first webhook to the moment traffic moves to the new container.
       </p>
     </div>
   );
@@ -121,7 +120,7 @@ function Pinned() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
   const x = useTransform(smooth, [0, 1], [0, -distance]);
-  const bar = useTransform(smooth, [0, 1], ["0%", "100%"]);
+  const bar = useTransform(smooth, [0, 1], [0, 1]);
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
     setActive(Math.min(steps.length - 1, Math.floor(v * steps.length)));
@@ -149,7 +148,7 @@ function Pinned() {
         </motion.div>
         <div className="site-container mt-10">
           <div className="h-[3px] overflow-hidden rounded-full bg-rail">
-            <motion.div className="lane-rule h-full" style={{ width: bar }} />
+            <motion.div className="lane-rule h-full origin-left" style={{ scaleX: bar }} />
           </div>
         </div>
       </div>
@@ -163,7 +162,7 @@ function Swipe() {
       <div className="site-container">
         <Intro />
       </div>
-      <div className="site-rail no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
+      <div tabIndex={0} role="region" aria-label="Deployment stages" className="site-rail no-scrollbar mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4">
         {steps.map((s, i) => (
           <StepCard key={s.title} i={i} step={s} active />
         ))}

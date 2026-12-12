@@ -22,6 +22,16 @@ export function PageHero({
             "radial-gradient(closest-side at 30% 50%, var(--glow-blue), transparent), radial-gradient(closest-side at 70% 50%, var(--glow-green), transparent)",
         }}
       />
+      <svg className="page-routes" viewBox="0 0 500 260" aria-hidden fill="none">
+        {Array.from({ length: 11 }, (_, i) => {
+          const y = 28 + i * 20;
+          const d = `M0 ${y} H${78 + i * 6} C205 ${y} 230 ${260 - y} 345 ${260 - y} H500`;
+          return <g key={i} stroke={i < 5 ? "var(--blue)" : "var(--green)"}>
+            <path d={d} opacity=".35" />
+            <path d={d} className="pulse-route" pathLength="100" strokeDasharray="8 92" strokeWidth="2" style={{ animationDelay: `-${i * .5}s` }} />
+          </g>;
+        })}
+      </svg>
       <div className="site-container page-hero-content relative">
         {kicker && <div className="rise mb-5 text-sm text-muted">{kicker}</div>}
         <h1 className="display text-[clamp(2.75rem,7.5vw,6.25rem)]">

@@ -604,8 +604,8 @@ export function PanelTour() {
   const [held, setHeld] = useState(false);
   const [stopped, setStopped] = useState(false);
   const view = views[index];
-  const live = inView && pageVisible && !reduce; // live numbers and charts
-  const autoplay = live && !held && !stopped;
+  const live = inView && pageVisible && !reduce && !stopped; // live numbers and charts
+  const autoplay = live && !held;
 
   useEffect(() => {
     if (!autoplay) return;
@@ -631,8 +631,7 @@ export function PanelTour() {
               The panel you&apos;ll actually use.
             </h2>
             <p className="mt-4 text-lg text-muted">
-              Redrawn here from the real dashboard, numbers moving. Everything on this page has a screen like these
-              behind it.
+              Explore five dashboard views with simulated workloads, live charts and service details.
             </p>
           </div>
         </div>

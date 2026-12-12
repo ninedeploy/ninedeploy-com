@@ -1,4 +1,5 @@
 import { FeatureRooms } from "@/components/home/feature-rooms";
+import { CutoverStage } from "@/components/home/cutover-stage";
 import { Hero } from "@/components/home/hero";
 import { InstallCta } from "@/components/home/install-cta";
 import { LatestUpdates } from "@/components/home/latest-updates";
@@ -13,6 +14,7 @@ export default function Home() {
     <>
       <Hero />
       <TemplateMarquee />
+      <CutoverStage />
       <LatestUpdates />
       <PanelTour />
       <Pipeline />
