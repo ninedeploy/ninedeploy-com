@@ -7,7 +7,11 @@ export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const repository = "ninedeploy/ninedeploy";
 
 async function download(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+  const headers = {};
+  if (new URL(url).origin === "https://api.github.com" && process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+  const response = await fetch(url, { headers, signal: AbortSignal.timeout(60_000) });
   if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
   return Buffer.from(await response.arrayBuffer());
 }
