@@ -9,7 +9,9 @@ pnpm build   # sync product content + installer, then export to out/
 pnpm verify:export
 ```
 
-Pushing to `main` deploys via `.github/workflows/deploy.yml`. The same workflow refreshes daily or through an `installer-updated` / `content-updated` repository dispatch. By default, builds resolve the latest stable GitHub release tag to a single commit and download the changelog, template registry, product metadata and installer from that snapshot. Failed downloads or invalid metadata stop the build.
+Pushing to `main` deploys via `.github/workflows/deploy.yml`. NineDeploy calls this workflow after publishing a stable release. Its `refresh-site.yml` workflow uses the `SITE_DEPLOY_TOKEN` Actions secret in the product repository, scoped to Actions write on `ninedeploy/ninedeploy-com` only. Run that workflow manually to retry a notification. A scheduled check every 15 minutes compares the latest release with the live footer and rebuilds only on a mismatch. The site also accepts `installer-updated` and `content-updated` repository dispatches.
+
+By default, builds resolve the latest stable GitHub release tag to a single commit and download the changelog, template registry, product metadata and installer from that snapshot. Failed downloads or invalid metadata stop the build.
 
 The installer is copied byte for byte into `public/install.sh`, exported as [ninedeploy.com/install.sh](https://ninedeploy.com/install.sh), and checked against the snapshot's SHA-256 before deployment. The website's install command is:
 

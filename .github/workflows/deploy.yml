@@ -4,10 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Refresh product content and install.sh daily, and on demand:
+  # The product dispatches this workflow on publication. Catch missed events
+  # without rebuilding the site unless the published version has changed.
   # gh api repos/ninedeploy/ninedeploy-com/dispatches -f event_type=installer-updated
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "7,22,37,52 * * * *"
   repository_dispatch:
     types: [installer-updated, content-updated]
 
@@ -20,7 +21,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-release:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - id: compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest="$(gh api repos/ninedeploy/ninedeploy/releases/latest --jq .tag_name)"
+          [[ "$latest" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          curl --retry 2 -fsSL "https://ninedeploy.com/?check=$GITHUB_RUN_ID" -o index.html
+          if grep -Fq "data-release=\"${latest#v}\"" index.html; then
+            echo "Site already serves $latest"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Refreshing site for $latest"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: check-release
+    if: "!cancelled() && (github.event_name != 'schedule' || needs.check-release.outputs.changed == 'true')"
     # Keep this on Linux: Next 16.4's export names the client-router prefetch
     # files with the OS path separator, and a Windows build writes them where
     # the client never looks.
@@ -57,6 +85,7 @@ jobs:
 
   deploy:
     needs: build
+    if: "!cancelled() && needs.build.result == 'success'"
     runs-on: ubuntu-latest
     # Only this job can publish to Pages.
     permissions:
