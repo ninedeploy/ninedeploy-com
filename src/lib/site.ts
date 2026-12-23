@@ -28,6 +28,7 @@ export const site = {
 
 export const nav = [
   { href: "/features", label: "Features" },
+  { href: "/architecture", label: "Architecture" },
   { href: "/templates", label: "Templates" },
   { href: "/docs", label: "Docs" },
   { href: "/changelog", label: "Changelog" },

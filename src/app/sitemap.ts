@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Trailing slashes match the exported URLs (trailingSlash: true), so crawlers skip a redirect.
-  const pages = ["", "/features", "/templates", "/docs", "/changelog", "/faq"];
+  const pages = ["", "/features", "/architecture", "/templates", "/docs", "/changelog", "/faq"];
   return [
     ...pages.map((p) => ({ url: `${site.url}${p}/`, changeFrequency: "weekly" as const, priority: p ? 0.8 : 1 })),
     ...docs.filter(d => !d.aliasOf).map((d) => ({ url: `${site.url}/docs/${d.slug}/`, changeFrequency: "monthly" as const, priority: 0.6 })),

@@ -19,7 +19,7 @@ const installer = await readFile(join(root, "out/install.sh"));
 assert.equal(validateInstaller(installer), product.installerSha256, "Exported installer differs from the upstream snapshot");
 assert.deepEqual(installer, await readFile(join(root, "public/install.sh")), "Static export changed installer bytes");
 
-const pages = ["index.html", "features/index.html", "faq/index.html", "changelog/index.html", "templates/index.html",
+const pages = ["index.html", "features/index.html", "architecture/index.html", "faq/index.html", "changelog/index.html", "templates/index.html",
   ...[...guides.docs.map(doc => doc.slug), ...Object.keys(guideAliases)]
     .map((slug) => `docs/${slug}/index.html`),
   ...changelog.releases.map(release => `changelog/${release.version}/index.html`),
@@ -29,6 +29,11 @@ for (const page of pages) {
   const html = await readFile(join(root, "out", page), "utf8");
   const text = html.replace(/<[^>]+>/g, ""); // Syntax highlighting splits URLs across spans.
   assert.ok(html.includes("NineDeploy"), `${page}: missing site content`);
+  if (page === "architecture/index.html") {
+    assert.ok(html.includes('class="arch-shell"'), "Architecture styles missing from the explorer");
+    assert.equal(html.match(/class="arch-node"/g)?.length, 7, "Incomplete system diagram");
+    assert.ok(html.includes(`/blob/${product.commit ?? "main"}/apps/server/src/app.ts`), "Core source must match the site snapshot");
+  }
   assert.ok(!html.includes("raw.githubusercontent.com/NineDeploy/NineDeploy/main/install.sh"), `${page}: obsolete install URL`);
   if (["index.html", "docs/installation/index.html", "docs/upgrade-guide/index.html"].includes(page)) {
     assert.ok(text.includes("https://ninedeploy.com/install.sh"), `${page}: missing canonical install URL`);

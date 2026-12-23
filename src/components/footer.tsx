@@ -10,6 +10,7 @@ const columns = [
     title: "Product",
     links: [
       { href: "/features", label: "Features" },
+      { href: "/architecture", label: "Architecture" },
       { href: "/templates", label: "Template hub" },
       { href: "/changelog", label: "Changelog" },
       { href: "/faq", label: "FAQ" },
