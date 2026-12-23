@@ -51,7 +51,10 @@ export function Footer() {
               A self-hosted PaaS for servers you actually own. One Node process, one SQLite file, and the Docker socket.
             </p>
             <p className="mt-4 font-mono text-xs text-muted">
-              v{site.version} · MIT · {site.stats.templates} templates
+              <a href={`/changelog/${site.version}/`} className="font-semibold text-green hover:underline">
+                Latest release · v{site.version}
+              </a>
+              {" · MIT · "}{site.stats.templates} templates
             </p>
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">

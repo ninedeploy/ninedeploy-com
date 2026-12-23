@@ -29,6 +29,8 @@ for (const page of pages) {
   const html = await readFile(join(root, "out", page), "utf8");
   const text = html.replace(/<[^>]+>/g, ""); // Syntax highlighting splits URLs across spans.
   assert.ok(html.includes("NineDeploy"), `${page}: missing site content`);
+  const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/g)?.at(-1) ?? "";
+  assert.ok(footer.replace(/<[^>]+>/g, "").includes(`Latest release · v${product.version}`), `${page}: stale release in footer`);
   if (page === "architecture/index.html") {
     assert.ok(html.includes('class="arch-shell"'), "Architecture styles missing from the explorer");
     assert.equal(html.match(/class="arch-node"/g)?.length, 7, "Incomplete system diagram");

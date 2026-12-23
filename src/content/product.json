@@ -1,12 +1,12 @@
 {
- "version": "0.18.26",
- "commit": "e1de1ee8c75216b603477951faa3f8bab0620f3e",
- "installerSha256": "c2a4e67aa54563eaf81fc85e895f8d007487c39080805bbfe794287724ad7171",
+ "version": "0.24.1",
+ "commit": "deb13fc02c7f7dbd6567fe86343f6ee735b9ba18",
+ "installerSha256": "b60480b554effaa54bfd172fa70902d0cc123f3450c6fdc02a955faf0d089971",
  "templates": 322,
  "certified": 293,
  "categories": 37,
- "mcpTools": 64,
- "tables": 96,
+ "mcpTools": 68,
+ "tables": 102,
  "node": "^22.23.4 || ^24.22.1 || ^26.12.1",
  "releaseHeadline": "Features, fixes and upgrade notes"
 }

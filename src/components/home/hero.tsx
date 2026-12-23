@@ -10,9 +10,9 @@ export function Hero() {
     <section className="launch-hero relative isolate overflow-hidden">
       <div className="site-container hero-shell">
         <div className="launch-copy">
-          <Link href="/changelog" className="release-link rise">
+          <a href={`/changelog/${site.version}/`} className="release-link rise">
             <span>v{site.version}</span> Release notes <ChevronRight size={14} />
-          </Link>
+          </a>
           <h1 className="display launch-title" aria-label="Ship like you mean it.">
             <span><span className="rise-line">Ship like{" "}</span></span>
             <span><span className="rise-line" style={{ animationDelay: "110ms" }}>you <em>mean it.</em></span></span>

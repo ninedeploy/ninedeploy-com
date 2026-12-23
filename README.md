@@ -9,7 +9,7 @@ pnpm build   # sync product content + installer, then export to out/
 pnpm verify:export
 ```
 
-Pushing to `main` deploys via `.github/workflows/deploy.yml`. The same workflow refreshes daily or through an `installer-updated` / `content-updated` repository dispatch. Every build resolves the product repo's `main` to a single commit and downloads its changelog, template registry, product metadata and installer from that snapshot. Failed downloads or invalid metadata stop the build.
+Pushing to `main` deploys via `.github/workflows/deploy.yml`. The same workflow refreshes daily or through an `installer-updated` / `content-updated` repository dispatch. By default, builds resolve the latest stable GitHub release tag to a single commit and download the changelog, template registry, product metadata and installer from that snapshot. Failed downloads or invalid metadata stop the build.
 
 The installer is copied byte for byte into `public/install.sh`, exported as [ninedeploy.com/install.sh](https://ninedeploy.com/install.sh), and checked against the snapshot's SHA-256 before deployment. The website's install command is:
 

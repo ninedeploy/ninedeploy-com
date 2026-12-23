@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-01",
+ "updated": "2026-12-02",
  "templates": [
   {
    "id": "n8n",
@@ -2464,7 +2464,7 @@
    "env": []
   },
   {
-   "id": "coolify-apprise-api",
+   "id": "apprise-api",
    "name": "Apprise Api",
    "tagline": "Push Notifications API",
    "description": "Push Notifications API",
@@ -2481,7 +2481,7 @@
    "env": []
   },
   {
-   "id": "coolify-gotenberg",
+   "id": "gotenberg",
    "name": "Gotenberg",
    "tagline": "Gotenberg is a Docker-powered stateless API for PDF files.",
    "description": "Gotenberg is a Docker-powered stateless API for PDF files.",
@@ -2498,7 +2498,7 @@
    "env": []
   },
   {
-   "id": "coolify-actualbudget",
+   "id": "actualbudget",
    "name": "Actualbudget",
    "tagline": "A local-first personal finance app.",
    "description": "A local-first personal finance app.",
@@ -2515,7 +2515,7 @@
    "env": []
   },
   {
-   "id": "coolify-anythingllm",
+   "id": "anythingllm",
    "name": "Anythingllm",
    "tagline": "AnythingLLM is the easiest to use, all-in-one AI application that can do RAG, AI Agents, and much more with no code or infrastructure headaches.",
    "description": "AnythingLLM is the easiest to use, all-in-one AI application that can do RAG, AI Agents, and much more with no code or infrastructure headaches.",
@@ -2577,7 +2577,7 @@
    ]
   },
   {
-   "id": "coolify-changedetection",
+   "id": "changedetection",
    "name": "Changedetection",
    "tagline": "Website change detection monitor and notifications.",
    "description": "Website change detection monitor and notifications.",
@@ -2643,7 +2643,7 @@
    ]
   },
   {
-   "id": "coolify-dokuwiki",
+   "id": "dokuwiki",
    "name": "Dokuwiki",
    "tagline": "A lightweight and easy-to-use wiki platform for creating and managing documentation and knowledge bases.",
    "description": "A lightweight and easy-to-use wiki platform for creating and managing documentation and knowledge bases.",
@@ -2660,7 +2660,7 @@
    "env": []
   },
   {
-   "id": "coolify-listmonk",
+   "id": "listmonk",
    "name": "Listmonk",
    "tagline": "Self-hosted newsletter and mailing list manager",
    "description": "Self-hosted newsletter and mailing list manager",
@@ -2677,7 +2677,7 @@
    "env": []
   },
   {
-   "id": "coolify-readeck",
+   "id": "readeck",
    "name": "Readeck",
    "tagline": "Simple web application that lets you save the precious readable content of web pages you like and want to keep forever.",
    "description": "Simple web application that lets you save the precious readable content of web pages you like and want to keep forever.",
@@ -2699,7 +2699,7 @@
    ]
   },
   {
-   "id": "coolify-miniflux",
+   "id": "miniflux",
    "name": "Miniflux",
    "tagline": "Miniflux is a minimalist and opinionated feed reader.",
    "description": "Miniflux is a minimalist and opinionated feed reader.",
@@ -2733,7 +2733,7 @@
    ]
   },
   {
-   "id": "coolify-docmost",
+   "id": "docmost",
    "name": "Docmost",
    "tagline": "Open-source collaborative wiki and documentation software",
    "description": "Open-source collaborative wiki and documentation software",
@@ -2755,7 +2755,7 @@
    ]
   },
   {
-   "id": "coolify-9router",
+   "id": "9router",
    "name": "9router",
    "tagline": "Free AI coding gateway. Routes Claude Code, Codex, Cursor, Cline, Copilot requests to 40+ LLM providers with auto-fallback and token savings.",
    "description": "Free AI coding gateway. Routes Claude Code, Codex, Cursor, Cline, Copilot requests to 40+ LLM providers with auto-fallback and token savings.",
@@ -2772,7 +2772,7 @@
    "env": []
   },
   {
-   "id": "coolify-autobase",
+   "id": "autobase",
    "name": "Autobase",
    "tagline": "Autobase for PostgreSQL® is an open-source alternative to cloud-managed databases (self-hosted DBaaS).",
    "description": "Autobase for PostgreSQL® is an open-source alternative to cloud-managed databases (self-hosted DBaaS).",
@@ -2798,7 +2798,7 @@
    ]
   },
   {
-   "id": "coolify-babybuddy",
+   "id": "babybuddy",
    "name": "Babybuddy",
    "tagline": "It helps parents track their baby's daily activities, growth, and health with ease.",
    "description": "It helps parents track their baby's daily activities, growth, and health with ease.",
@@ -2815,7 +2815,7 @@
    "env": []
   },
   {
-   "id": "coolify-bento-pdf",
+   "id": "bento-pdf",
    "name": "Bento Pdf",
    "tagline": "Process PDFs entirely in your browser. No uploads. No servers. Complete privacy.",
    "description": "Process PDFs entirely in your browser. No uploads. No servers. Complete privacy.",
@@ -2832,7 +2832,7 @@
    "env": []
   },
   {
-   "id": "coolify-browserless",
+   "id": "browserless",
    "name": "Browserless",
    "tagline": "A headless Chrome browser as a service.",
    "description": "A headless Chrome browser as a service.",
@@ -2849,7 +2849,7 @@
    "env": []
   },
   {
-   "id": "coolify-budibase",
+   "id": "budibase",
    "name": "Budibase",
    "tagline": "Low code platform for building business apps and workflows in minutes. Supports PostgreSQL, MySQL, MSSQL, MongoDB, Rest API, Docker, K8s, and more.",
    "description": "Low code platform for building business apps and workflows in minutes. Supports PostgreSQL, MySQL, MSSQL, MongoDB, Rest API, Docker, K8s, and more.",
@@ -2875,7 +2875,7 @@
    ]
   },
   {
-   "id": "coolify-cap-captcha",
+   "id": "cap-captcha",
    "name": "Cap Captcha",
    "tagline": "The self-hosted CAPTCHA for the modern web.",
    "description": "The self-hosted CAPTCHA for the modern web.",
@@ -2892,7 +2892,7 @@
    "env": []
   },
   {
-   "id": "coolify-castopod",
+   "id": "castopod",
    "name": "Castopod",
    "tagline": "Castopod is a free & open-source hosting platform made for podcasters who want engage and interact with their audience.",
    "description": "Castopod is a free & open-source hosting platform made for podcasters who want engage and interact with their audience.",
@@ -2914,7 +2914,7 @@
    ]
   },
   {
-   "id": "coolify-chatwoot",
+   "id": "chatwoot",
    "name": "Chatwoot",
    "tagline": "Delightful customer relationships at scale.",
    "description": "Delightful customer relationships at scale.",
@@ -2976,7 +2976,7 @@
    ]
   },
   {
-   "id": "coolify-classicpress-with-mariadb",
+   "id": "classicpress-with-mariadb",
    "name": "Classicpress With Mariadb",
    "tagline": "A lightweight, stable, instantly familiar free open-source content management system, based on WordPress without the block editor (Gutenberg).",
    "description": "A lightweight, stable, instantly familiar free open-source content management system, based on WordPress without the block editor (Gutenberg).",
@@ -2993,7 +2993,7 @@
    "env": []
   },
   {
-   "id": "coolify-cloudbeaver",
+   "id": "cloudbeaver",
    "name": "Cloudbeaver",
    "tagline": "CloudBeaver is a lightweight web application designed for comprehensive data management.",
    "description": "CloudBeaver is a lightweight web application designed for comprehensive data management.",
@@ -3010,7 +3010,7 @@
    "env": []
   },
   {
-   "id": "coolify-cockpit",
+   "id": "cockpit",
    "name": "Cockpit",
    "tagline": "Cockpit is a headless content platform that is lightweight, fast and ready for takeoff.",
    "description": "Cockpit is a headless content platform that is lightweight, fast and ready for takeoff.",
@@ -3027,7 +3027,7 @@
    "env": []
   },
   {
-   "id": "coolify-convertx",
+   "id": "convertx",
    "name": "Convertx",
    "tagline": "A self-hosted online file converter. Supports over a thousand different formats.",
    "description": "A self-hosted online file converter. Supports over a thousand different formats.",
@@ -3061,7 +3061,7 @@
    ]
   },
   {
-   "id": "coolify-cryptgeon",
+   "id": "cryptgeon",
    "name": "Cryptgeon",
    "tagline": "Secure note / file sharing service inspired by PrivNote.",
    "description": "Secure note / file sharing service inspired by PrivNote.",
@@ -3099,7 +3099,7 @@
    ]
   },
   {
-   "id": "coolify-docling",
+   "id": "docling",
    "name": "Docling",
    "tagline": "Convert documents (PDF, DOCX, PPTX, images, HTML) to Markdown, JSON, and more using AI-powered document processing.",
    "description": "Convert documents (PDF, DOCX, PPTX, images, HTML) to Markdown, JSON, and more using AI-powered document processing.",
@@ -3129,7 +3129,7 @@
    ]
   },
   {
-   "id": "coolify-dolibarr",
+   "id": "dolibarr",
    "name": "Dolibarr",
    "tagline": "Dolibarr is a modern software package to manage your organization's activity (contacts, quotes, invoices, orders, stocks, agenda, hr, expense reports, accountancy, ecm, manufacturing, ...).",
    "description": "Dolibarr is a modern software package to manage your organization's activity (contacts, quotes, invoices, orders, stocks, agenda, hr, expense reports, accountancy, ecm, manufacturing, ...).",
@@ -3171,7 +3171,7 @@
    ]
   },
   {
-   "id": "coolify-evolution-api",
+   "id": "evolution-api",
    "name": "Evolution Api",
    "tagline": "Multi-platform messaging (whatsapp and more) integration API",
    "description": "Multi-platform messaging (whatsapp and more) integration API",
@@ -3237,7 +3237,7 @@
    ]
   },
   {
-   "id": "coolify-firefox",
+   "id": "firefox",
    "name": "Firefox",
    "tagline": "Fast, private, and self-hosted secure browser for browsing without limits.",
    "description": "Fast, private, and self-hosted secure browser for browsing without limits.",
@@ -3254,7 +3254,7 @@
    "env": []
   },
   {
-   "id": "coolify-flipt",
+   "id": "flipt",
    "name": "Flipt",
    "tagline": "Flipt is a fully managed feature flag solution that enables you to keep your feature flags and remote config next to your code in Git.",
    "description": "Flipt is a fully managed feature flag solution that enables you to keep your feature flags and remote config next to your code in Git.",
@@ -3271,7 +3271,7 @@
    "env": []
   },
   {
-   "id": "coolify-freshrss-with-postgresql",
+   "id": "freshrss-with-postgresql",
    "name": "Freshrss With Postgresql",
    "tagline": "A free, self-hostable feed aggregator.",
    "description": "A free, self-hostable feed aggregator.",
@@ -3297,7 +3297,7 @@
    ]
   },
   {
-   "id": "coolify-glitchtip",
+   "id": "glitchtip",
    "name": "Glitchtip",
    "tagline": "GlitchTip is a error tracking system.",
    "description": "GlitchTip is a error tracking system.",
@@ -3335,7 +3335,7 @@
    ]
   },
   {
-   "id": "coolify-goatcounter",
+   "id": "goatcounter",
    "name": "Goatcounter",
    "tagline": "Lightweight web analytics platform.",
    "description": "Lightweight web analytics platform.",
@@ -3352,7 +3352,7 @@
    "env": []
   },
   {
-   "id": "coolify-grist",
+   "id": "grist",
    "name": "Grist",
    "tagline": "Grist is a modern relational spreadsheet. It combines the flexibility of a spreadsheet with the robustness of a database.",
    "description": "Grist is a modern relational spreadsheet. It combines the flexibility of a spreadsheet with the robustness of a database.",
@@ -3418,7 +3418,7 @@
    ]
   },
   {
-   "id": "coolify-hermes-agent-with-webui",
+   "id": "hermes-agent-with-webui",
    "name": "Hermes Agent With Webui",
    "tagline": "Hermes Agent - autonomous AI agent with persistent memory, scheduling, and a self-hosted web chat UI.",
    "description": "Hermes Agent - autonomous AI agent with persistent memory, scheduling, and a self-hosted web chat UI.",
@@ -3472,7 +3472,7 @@
    ]
   },
   {
-   "id": "coolify-heyform",
+   "id": "heyform",
    "name": "Heyform",
    "tagline": "Allows anyone to create engaging conversational forms for surveys, questionnaires, quizzes, and polls. No coding skills required.",
    "description": "Allows anyone to create engaging conversational forms for surveys, questionnaires, quizzes, and polls. No coding skills required.",
@@ -3489,7 +3489,7 @@
    "env": []
   },
   {
-   "id": "coolify-influxdb",
+   "id": "influxdb",
    "name": "Influxdb",
    "tagline": "Open source time series database for metrics, events, and analytics.",
    "description": "Open source time series database for metrics, events, and analytics.",
@@ -3506,7 +3506,7 @@
    "env": []
   },
   {
-   "id": "coolify-joplin",
+   "id": "joplin",
    "name": "Joplin",
    "tagline": "Self-hosted sync server for Joplin",
    "description": "Self-hosted sync server for Joplin",
@@ -3523,7 +3523,7 @@
    "env": []
   },
   {
-   "id": "coolify-labelstudio",
+   "id": "labelstudio",
    "name": "Labelstudio",
    "tagline": "Label Studio is a multi-type data labeling and annotation tool with standardized output format",
    "description": "Label Studio is a multi-type data labeling and annotation tool with standardized output format",
@@ -3569,7 +3569,7 @@
    ]
   },
   {
-   "id": "coolify-leantime",
+   "id": "leantime",
    "name": "Leantime",
    "tagline": "Leantime is a goals focused project management system for non-project managers.",
    "description": "Leantime is a goals focused project management system for non-project managers.",
@@ -3607,7 +3607,7 @@
    ]
   },
   {
-   "id": "coolify-librespeed",
+   "id": "librespeed",
    "name": "Librespeed",
    "tagline": "Self-hosted lightweight Speed Test.",
    "description": "Self-hosted lightweight Speed Test.",
@@ -3624,7 +3624,7 @@
    "env": []
   },
   {
-   "id": "coolify-linkwarden",
+   "id": "linkwarden",
    "name": "Linkwarden",
    "tagline": "A self-hostable collaborative bookmark manager to collect, organize, and preserve web pages.",
    "description": "A self-hostable collaborative bookmark manager to collect, organize, and preserve web pages.",
@@ -3646,7 +3646,7 @@
    ]
   },
   {
-   "id": "coolify-lowcoder",
+   "id": "lowcoder",
    "name": "Lowcoder",
    "tagline": "Lowcoder (forked from OpenBlocks) is a self-hosted, open-source, low-code platform for building internal tools.",
    "description": "Lowcoder (forked from OpenBlocks) is a self-hosted, open-source, low-code platform for building internal tools.",
@@ -3668,7 +3668,7 @@
    ]
   },
   {
-   "id": "coolify-marimo",
+   "id": "marimo",
    "name": "Marimo",
    "tagline": "An open-source reactive notebook for Python — reproducible, git-friendly, SQL built-in, executable as a script, and shareable as an app.",
    "description": "An open-source reactive notebook for Python — reproducible, git-friendly, SQL built-in, executable as a script, and shareable as an app.",
@@ -3685,7 +3685,7 @@
    "env": []
   },
   {
-   "id": "coolify-metamcp",
+   "id": "metamcp",
    "name": "Metamcp",
    "tagline": "MCP Aggregator, Orchestrator, Middleware, Gateway in one app",
    "description": "MCP Aggregator, Orchestrator, Middleware, Gateway in one app",
@@ -3719,7 +3719,7 @@
    ]
   },
   {
-   "id": "coolify-mixpost",
+   "id": "mixpost",
    "name": "Mixpost",
    "tagline": "Mixpost is a robust and versatile social media management software, designed to streamline social media operations and enhance content marketing strategies.",
    "description": "Mixpost is a robust and versatile social media management software, designed to streamline social media operations and enhance content marketing strategies.",
@@ -3745,7 +3745,7 @@
    ]
   },
   {
-   "id": "coolify-n8n-with-postgres-and-worker",
+   "id": "n8n-with-postgres-and-worker",
    "name": "N8n With Postgres And Worker",
    "tagline": "n8n is an extendable workflow automation tool with queue mode and workers.",
    "description": "n8n is an extendable workflow automation tool with queue mode and workers.",
@@ -3811,7 +3811,7 @@
    ]
   },
   {
-   "id": "coolify-newapi",
+   "id": "newapi",
    "name": "Newapi",
    "tagline": "The next-generation LLM gateway and AI asset management system supports multiple languages.",
    "description": "The next-generation LLM gateway and AI asset management system supports multiple languages.",
@@ -3845,7 +3845,7 @@
    ]
   },
   {
-   "id": "coolify-nextcloud-with-mariadb",
+   "id": "nextcloud-with-mariadb",
    "name": "Nextcloud With Mariadb",
    "tagline": "NextCloud is a self-hosted, open-source platform that provides file storage, collaboration, and communication tools for seamless data management.",
    "description": "NextCloud is a self-hosted, open-source platform that provides file storage, collaboration, and communication tools for seamless data management.",
@@ -3871,7 +3871,7 @@
    ]
   },
   {
-   "id": "coolify-nexus-arm",
+   "id": "nexus-arm",
    "name": "Nexus Arm",
    "tagline": "Open source Universal Repository Manager (ARM version, community edition), default credentials: admin/admin123",
    "description": "Open source Universal Repository Manager (ARM version, community edition), default credentials: admin/admin123",
@@ -3888,7 +3888,7 @@
    "env": []
   },
   {
-   "id": "coolify-nitropage",
+   "id": "nitropage",
    "name": "Nitropage",
    "tagline": "Nitropage is an extensible, visual website builder, offering a growing library of versatile building blocks, focal-point image cropping and sovereign font management.",
    "description": "Nitropage is an extensible, visual website builder, offering a growing library of versatile building blocks, focal-point image cropping and sovereign font management.",
@@ -3905,7 +3905,7 @@
    "env": []
   },
   {
-   "id": "coolify-nodebb",
+   "id": "nodebb",
    "name": "Nodebb",
    "tagline": "A next-generation discussion platform.",
    "description": "A next-generation discussion platform.",
@@ -3922,7 +3922,7 @@
    "env": []
   },
   {
-   "id": "coolify-obsidian",
+   "id": "obsidian",
    "name": "Obsidian",
    "tagline": "Note-taking app with linking, organizing, and hundreds of plugins - runs in your browser via remote desktop",
    "description": "Note-taking app with linking, organizing, and hundreds of plugins - runs in your browser via remote desktop",
@@ -3952,7 +3952,7 @@
    ]
   },
   {
-   "id": "coolify-onetimesecret",
+   "id": "onetimesecret",
    "name": "Onetimesecret",
    "tagline": "Share sensitive information securely with self-destructing links that are only viewable once.",
    "description": "Share sensitive information securely with self-destructing links that are only viewable once.",
@@ -3990,7 +3990,7 @@
    ]
   },
   {
-   "id": "coolify-openwa-with-postgresql-and-redis",
+   "id": "openwa-with-postgresql-and-redis",
    "name": "Openwa With Postgresql And Redis",
    "tagline": "Production OpenWA with PostgreSQL, Redis, and bundled dashboard.",
    "description": "Production OpenWA with PostgreSQL, Redis, and bundled dashboard.",
@@ -4032,7 +4032,7 @@
    ]
   },
   {
-   "id": "coolify-orangehrm",
+   "id": "orangehrm",
    "name": "Orangehrm",
    "tagline": "OrangeHRM open source HR management software.",
    "description": "OrangeHRM open source HR management software.",
@@ -4054,7 +4054,7 @@
    ]
   },
   {
-   "id": "coolify-pairdrop",
+   "id": "pairdrop",
    "name": "Pairdrop",
    "tagline": "Pairdrop is a self-hosted file sharing and collaboration platform, offering secure file sharing and collaboration capabilities for efficient teamwork.",
    "description": "Pairdrop is a self-hosted file sharing and collaboration platform, offering secure file sharing and collaboration capabilities for efficient teamwork.",
@@ -4071,7 +4071,7 @@
    "env": []
   },
   {
-   "id": "coolify-passbolt",
+   "id": "passbolt",
    "name": "Passbolt",
    "tagline": "Passbolt Community Edition (CE) API. The JSON API for the open source password manager for teams!",
    "description": "Passbolt Community Edition (CE) API. The JSON API for the open source password manager for teams!",
@@ -4093,7 +4093,7 @@
    ]
   },
   {
-   "id": "coolify-peertube",
+   "id": "peertube",
    "name": "Peertube",
    "tagline": "Free, open-source and decentralized video platform.",
    "description": "Free, open-source and decentralized video platform.",
@@ -4123,7 +4123,7 @@
    ]
   },
   {
-   "id": "coolify-pgadmin",
+   "id": "pgadmin",
    "name": "Pgadmin",
    "tagline": "pgAdmin is a web-based database management tool for administering your PostgreSQL databases through a user-friendly interface.",
    "description": "pgAdmin is a web-based database management tool for administering your PostgreSQL databases through a user-friendly interface.",
@@ -4140,7 +4140,7 @@
    "env": []
   },
   {
-   "id": "coolify-phpmyadmin",
+   "id": "phpmyadmin",
    "name": "Phpmyadmin",
    "tagline": "phpMyAdmin is a web-based database management tool for administering your MySQL and MariaDB databases through a user-friendly interface.",
    "description": "phpMyAdmin is a web-based database management tool for administering your MySQL and MariaDB databases through a user-friendly interface.",
@@ -4157,7 +4157,7 @@
    "env": []
   },
   {
-   "id": "coolify-pocket-id-with-postgresql",
+   "id": "pocket-id-with-postgresql",
    "name": "Pocket Id With Postgresql",
    "tagline": "A simple and secure OIDC provider with passkey authentication",
    "description": "A simple and secure OIDC provider with passkey authentication",
@@ -4219,7 +4219,7 @@
    ]
   },
   {
-   "id": "coolify-postiz",
+   "id": "postiz",
    "name": "Postiz",
    "tagline": "Open source social media scheduling tool.",
    "description": "Open source social media scheduling tool.",
@@ -4269,7 +4269,7 @@
    ]
   },
   {
-   "id": "coolify-proxyscotch",
+   "id": "proxyscotch",
    "name": "Proxyscotch",
    "tagline": "A simple proxy server created for https://hoppscotch.io - CORS proxy",
    "description": "A simple proxy server created for https://hoppscotch.io - CORS proxy",
@@ -4291,7 +4291,7 @@
    ]
   },
   {
-   "id": "coolify-rallly",
+   "id": "rallly",
    "name": "Rallly",
    "tagline": "Rallly is an open-source scheduling and collaboration tool designed to make organizing events and meetings easier.",
    "description": "Rallly is an open-source scheduling and collaboration tool designed to make organizing events and meetings easier.",
@@ -4325,7 +4325,7 @@
    ]
   },
   {
-   "id": "coolify-rocketchat",
+   "id": "rocketchat",
    "name": "Rocketchat",
    "tagline": "Self-hosted, secure and highly customizable open-source communication platform for organizations with sophisticated security and privacy concerns.",
    "description": "Self-hosted, secure and highly customizable open-source communication platform for organizations with sophisticated security and privacy concerns.",
@@ -4363,7 +4363,7 @@
    ]
   },
   {
-   "id": "coolify-seafile",
+   "id": "seafile",
    "name": "Seafile",
    "tagline": "Open source cloud storage system for file sync, share and document collaboration",
    "description": "Open source cloud storage system for file sync, share and document collaboration",
@@ -4417,7 +4417,7 @@
    ]
   },
   {
-   "id": "coolify-sessy",
+   "id": "sessy",
    "name": "Sessy",
    "tagline": "Email observability platform for monitoring and analyzing email systems.",
    "description": "Email observability platform for monitoring and analyzing email systems.",
@@ -4434,7 +4434,7 @@
    "env": []
   },
   {
-   "id": "coolify-slash",
+   "id": "slash",
    "name": "Slash",
    "tagline": "An open source, self-hosted links shortener and sharing platform.",
    "description": "An open source, self-hosted links shortener and sharing platform.",
@@ -4451,7 +4451,7 @@
    "env": []
   },
   {
-   "id": "coolify-snipe-it",
+   "id": "snipe-it",
    "name": "Snipe It",
    "tagline": "Snipe-IT is an open-source asset management platform built for IT departments.",
    "description": "Snipe-IT is an open-source asset management platform built for IT departments.",
@@ -4509,7 +4509,7 @@
    ]
   },
   {
-   "id": "coolify-soketi",
+   "id": "soketi",
    "name": "Soketi",
    "tagline": "Soketi is your simple, fast, and resilient open-source WebSockets server.",
    "description": "Soketi is your simple, fast, and resilient open-source WebSockets server.",
@@ -4535,7 +4535,7 @@
    ]
   },
   {
-   "id": "coolify-sparkyfitness",
+   "id": "sparkyfitness",
    "name": "Sparkyfitness",
    "tagline": "SparkyFitness is a comprehensive fitness tracking and management application designed to help users monitor their nutrition, exercise, and body measurements. It provides tools for daily progress tracking, goal setting, and insightful reports to support a healthy lifestyle.",
    "description": "SparkyFitness is a comprehensive fitness tracking and management application designed to help users monitor their nutrition, exercise, and body measurements. It provides tools for daily progress tracking, goal setting, and insightful reports to support a healthy lifestyle.",
@@ -4601,7 +4601,7 @@
    ]
   },
   {
-   "id": "coolify-strapi",
+   "id": "strapi",
    "name": "Strapi",
    "tagline": "Open-source headless CMS to build powerful APIs with built-in content management.",
    "description": "Open-source headless CMS to build powerful APIs with built-in content management.",
@@ -4647,7 +4647,7 @@
    ]
   },
   {
-   "id": "coolify-supertokens-with-postgresql",
+   "id": "supertokens-with-postgresql",
    "name": "Supertokens With Postgresql",
    "tagline": "An open-source authentication solution that simplifies the implementation of secure user authentication and session management for web and mobile applications.",
    "description": "An open-source authentication solution that simplifies the implementation of secure user authentication and session management for web and mobile applications.",
@@ -4673,7 +4673,7 @@
    ]
   },
   {
-   "id": "coolify-tolgee",
+   "id": "tolgee",
    "name": "Tolgee",
    "tagline": "Tolgee is a localization management platform for developers and translators.",
    "description": "Tolgee is a localization management platform for developers and translators.",
@@ -4699,7 +4699,7 @@
    ]
   },
   {
-   "id": "coolify-triliumnext",
+   "id": "triliumnext",
    "name": "Triliumnext",
    "tagline": "Build your personal knowledge base with TriliumNext Notes.",
    "description": "Build your personal knowledge base with TriliumNext Notes.",
@@ -4721,7 +4721,7 @@
    ]
   },
   {
-   "id": "coolify-unleash-with-postgresql",
+   "id": "unleash-with-postgresql",
    "name": "Unleash With Postgresql",
    "tagline": "Open source feature flag management for enterprises.",
    "description": "Open source feature flag management for enterprises.",
@@ -4738,7 +4738,7 @@
    "env": []
   },
   {
-   "id": "coolify-unstructured",
+   "id": "unstructured",
    "name": "Unstructured",
    "tagline": "Unstructured provides a platform and tools to ingest and process unstructured documents for Retrieval Augmented Generation (RAG) and model fine-tuning.",
    "description": "Unstructured provides a platform and tools to ingest and process unstructured documents for Retrieval Augmented Generation (RAG) and model fine-tuning.",
@@ -4755,7 +4755,7 @@
    "env": []
   },
   {
-   "id": "coolify-usesend",
+   "id": "usesend",
    "name": "Usesend",
    "tagline": "Usesend is an open-source alternative to Resend, Sendgrid, Mailgun and Postmark etc.",
    "description": "Usesend is an open-source alternative to Resend, Sendgrid, Mailgun and Postmark etc.",
@@ -4781,7 +4781,7 @@
    ]
   },
   {
-   "id": "coolify-vert",
+   "id": "vert",
    "name": "Vert",
    "tagline": "The next-generation file converter. Open source, fully local and free forever.",
    "description": "The next-generation file converter. Open source, fully local and free forever.",
@@ -4798,7 +4798,7 @@
    "env": []
   },
   {
-   "id": "coolify-vvveb-with-mariadb",
+   "id": "vvveb-with-mariadb",
    "name": "Vvveb With Mariadb",
    "tagline": "Powerful and easy to use cms to build websites, blogs or ecommerce stores.",
    "description": "Powerful and easy to use cms to build websites, blogs or ecommerce stores.",
@@ -4820,7 +4820,7 @@
    ]
   },
   {
-   "id": "coolify-wakapi",
+   "id": "wakapi",
    "name": "Wakapi",
    "tagline": "A minimalist, self-hosted WakaTime-compatible backend for coding statistics",
    "description": "A minimalist, self-hosted WakaTime-compatible backend for coding statistics",
@@ -4886,7 +4886,7 @@
    ]
   },
   {
-   "id": "coolify-weblate",
+   "id": "weblate",
    "name": "Weblate",
    "tagline": "Weblate is a libre software web-based continuous localization system.",
    "description": "Weblate is a libre software web-based continuous localization system.",
@@ -4916,7 +4916,7 @@
    ]
   },
   {
-   "id": "coolify-wordpress-with-mariadb",
+   "id": "wordpress-with-mariadb",
    "name": "Wordpress With Mariadb",
    "tagline": "WordPress is open source software you can use to create a beautiful website, blog, or app.",
    "description": "WordPress is open source software you can use to create a beautiful website, blog, or app.",
@@ -4933,7 +4933,7 @@
    "env": []
   },
   {
-   "id": "coolify-yamtrack-with-postgresql",
+   "id": "yamtrack-with-postgresql",
    "name": "Yamtrack With Postgresql",
    "tagline": "Yamtrack is a self hosted media tracker for movies, tv shows, anime, manga, video games and books.",
    "description": "Yamtrack is a self hosted media tracker for movies, tv shows, anime, manga, video games and books.",
@@ -4963,7 +4963,7 @@
    ]
   },
   {
-   "id": "coolify-budge",
+   "id": "budge",
    "name": "Budge",
    "tagline": "A budgeting personal finance app.",
    "description": "A budgeting personal finance app.",
@@ -4980,7 +4980,7 @@
    "env": []
   },
   {
-   "id": "coolify-bulwark",
+   "id": "bulwark",
    "name": "Bulwark",
    "tagline": "Modern webmail platform",
    "description": "Modern webmail platform",
@@ -4997,7 +4997,7 @@
    "env": []
   },
   {
-   "id": "coolify-calibre-web-automated-book-downloader",
+   "id": "calibre-web-automated-book-downloader",
    "name": "Calibre Web Automated Book Downloader",
    "tagline": "An intuitive web interface for searching and requesting book downloads, designed to work seamlessly with Calibre-Web-Automated.",
    "description": "An intuitive web interface for searching and requesting book downloads, designed to work seamlessly with Calibre-Web-Automated.",
@@ -5063,7 +5063,7 @@
    ]
   },
   {
-   "id": "coolify-checkmate",
+   "id": "checkmate",
    "name": "Checkmate",
    "tagline": "An open source server and websites monitoring application",
    "description": "An open source server and websites monitoring application",
@@ -5080,7 +5080,7 @@
    "env": []
   },
   {
-   "id": "coolify-classicpress-without-database",
+   "id": "classicpress-without-database",
    "name": "Classicpress Without Database",
    "tagline": "A lightweight, stable, instantly familiar free open-source content management system, based on WordPress without the block editor (Gutenberg).",
    "description": "A lightweight, stable, instantly familiar free open-source content management system, based on WordPress without the block editor (Gutenberg).",
@@ -5097,7 +5097,7 @@
    "env": []
   },
   {
-   "id": "coolify-cloudreve",
+   "id": "cloudreve",
    "name": "Cloudreve",
    "tagline": "A self-hosted file management and sharing system.",
    "description": "A self-hosted file management and sharing system.",
@@ -5119,7 +5119,7 @@
    ]
   },
   {
-   "id": "coolify-codimd",
+   "id": "codimd",
    "name": "Codimd",
    "tagline": "Realtime collaborative markdown notes on all platforms",
    "description": "Realtime collaborative markdown notes on all platforms",
@@ -5157,7 +5157,7 @@
    ]
   },
   {
-   "id": "coolify-databasus",
+   "id": "databasus",
    "name": "Databasus",
    "tagline": "Databasus is a free, open source and self-hosted tool to backup PostgreSQL, MySQL, and MongoDB.",
    "description": "Databasus is a free, open source and self-hosted tool to backup PostgreSQL, MySQL, and MongoDB.",
@@ -5174,7 +5174,7 @@
    "env": []
   },
   {
-   "id": "coolify-directus-with-postgresql",
+   "id": "directus-with-postgresql",
    "name": "Directus With Postgresql",
    "tagline": "Directus wraps databases with a dynamic API, and provides an intuitive app for managing its content.",
    "description": "Directus wraps databases with a dynamic API, and provides an intuitive app for managing its content.",
@@ -5216,7 +5216,7 @@
    ]
   },
   {
-   "id": "coolify-docuseal",
+   "id": "docuseal",
    "name": "Docuseal",
    "tagline": "Document Signing for Everyone free forever for individuals, extensible for businesses and developers. Open Source Alternative to DocuSign, PandaDoc and more.",
    "description": "Document Signing for Everyone free forever for individuals, extensible for businesses and developers. Open Source Alternative to DocuSign, PandaDoc and more.",
@@ -5233,7 +5233,7 @@
    "env": []
   },
   {
-   "id": "coolify-drizzle-gateway",
+   "id": "drizzle-gateway",
    "name": "Drizzle Gateway",
    "tagline": "Free self-hosted Drizzle Studio on steroids",
    "description": "Free self-hosted Drizzle Studio on steroids",
@@ -5250,7 +5250,7 @@
    "env": []
   },
   {
-   "id": "coolify-easyappointments",
+   "id": "easyappointments",
    "name": "Easyappointments",
    "tagline": "Schedule Anything. Let's start with easy! Get the best free online appointment scheduler on your server, today.",
    "description": "Schedule Anything. Let's start with easy! Get the best free online appointment scheduler on your server, today.",
@@ -5267,7 +5267,7 @@
    "env": []
   },
   {
-   "id": "coolify-elasticsearch",
+   "id": "elasticsearch",
    "name": "Elasticsearch",
    "tagline": "Elasticsearch is free and Open Source, Distributed, RESTful Search Engine.",
    "description": "Elasticsearch is free and Open Source, Distributed, RESTful Search Engine.",
@@ -5284,7 +5284,7 @@
    "env": []
   },
   {
-   "id": "coolify-embystat",
+   "id": "embystat",
    "name": "Embystat",
    "tagline": "EmbyStat is a web analytics tool, designed to provide insight into website traffic and user behavior.",
    "description": "EmbyStat is a web analytics tool, designed to provide insight into website traffic and user behavior.",
@@ -5301,7 +5301,7 @@
    "env": []
   },
   {
-   "id": "coolify-espocrm",
+   "id": "espocrm",
    "name": "Espocrm",
    "tagline": "EspoCRM is a free and open-source CRM platform.",
    "description": "EspoCRM is a free and open-source CRM platform.",
@@ -5327,7 +5327,7 @@
    ]
   },
   {
-   "id": "coolify-fileflows",
+   "id": "fileflows",
    "name": "Fileflows",
    "tagline": "FileFlows can drastically reduce your files, up to 90%, saving you space and money. No need to buy more hard drives, just shrink your files and start saving.",
    "description": "FileFlows can drastically reduce your files, up to 90%, saving you space and money. No need to buy more hard drives, just shrink your files and start saving.",
@@ -5349,7 +5349,7 @@
    ]
   },
   {
-   "id": "coolify-fizzy",
+   "id": "fizzy",
    "name": "Fizzy",
    "tagline": "Kanban tracking tool for issues and ideas by 37signals",
    "description": "Kanban tracking tool for issues and ideas by 37signals",
@@ -5366,7 +5366,7 @@
    "env": []
   },
   {
-   "id": "coolify-freshrss-with-mariadb",
+   "id": "freshrss-with-mariadb",
    "name": "Freshrss With Mariadb",
    "tagline": "A free, self-hostable feed aggregator.",
    "description": "A free, self-hostable feed aggregator.",
@@ -5392,7 +5392,7 @@
    ]
   },
   {
-   "id": "coolify-glpi",
+   "id": "glpi",
    "name": "Glpi",
    "tagline": "GLPI (Gestionnaire Libre de Parc Informatique) is a free, open-source IT Service Management (ITSM) platform used for IT asset management, helpdesk, and service desk operations.",
    "description": "GLPI (Gestionnaire Libre de Parc Informatique) is a free, open-source IT Service Management (ITSM) platform used for IT asset management, helpdesk, and service desk operations.",
@@ -5414,7 +5414,7 @@
    ]
   },
   {
-   "id": "coolify-gowa",
+   "id": "gowa",
    "name": "Gowa",
    "tagline": "Golang WhatsApp - Built with Go for efficient memory use",
    "description": "Golang WhatsApp - Built with Go for efficient memory use",
@@ -5440,7 +5440,7 @@
    ]
   },
   {
-   "id": "coolify-grimmory",
+   "id": "grimmory",
    "name": "Grimmory",
    "tagline": "Grimmory is a self-hosted application for managing your entire book collection in one place. Organize, read, annotate, sync across devices, and share without relying on third-party services.",
    "description": "Grimmory is a self-hosted application for managing your entire book collection in one place. Organize, read, annotate, sync across devices, and share without relying on third-party services.",
@@ -5474,7 +5474,7 @@
    ]
   },
   {
-   "id": "coolify-hermes-agent",
+   "id": "hermes-agent",
    "name": "Hermes Agent",
    "tagline": "Hermes Agent - autonomous AI agent with persistent memory, scheduling, and built-in web dashboard.",
    "description": "Hermes Agent - autonomous AI agent with persistent memory, scheduling, and built-in web dashboard.",
@@ -5524,7 +5524,7 @@
    ]
   },
   {
-   "id": "coolify-honcho",
+   "id": "honcho",
    "name": "Honcho",
    "tagline": "Honcho is a developer tool to build personalized AI agents with production-ready memory, dialectic reasoning, and stateful dialogue.",
    "description": "Honcho is a developer tool to build personalized AI agents with production-ready memory, dialectic reasoning, and stateful dialogue.",
@@ -5546,7 +5546,7 @@
    ]
   },
   {
-   "id": "coolify-imgcompress",
+   "id": "imgcompress",
    "name": "Imgcompress",
    "tagline": "Offline image compression, conversion, and AI background removal for Docker homelabs.",
    "description": "Offline image compression, conversion, and AI background removal for Docker homelabs.",
@@ -5572,7 +5572,7 @@
    ]
   },
   {
-   "id": "coolify-joomla-with-mariadb",
+   "id": "joomla-with-mariadb",
    "name": "Joomla With Mariadb",
    "tagline": "Joomla! is the mobile-ready and user-friendly way to build your website. Choose from thousands of features and designs. Joomla! is free and open source.",
    "description": "Joomla! is the mobile-ready and user-friendly way to build your website. Choose from thousands of features and designs. Joomla! is free and open source.",
@@ -5594,7 +5594,7 @@
    ]
   },
   {
-   "id": "coolify-jupyter-notebook-python",
+   "id": "jupyter-notebook-python",
    "name": "Jupyter Notebook Python",
    "tagline": "Jupyter Notebook is an open-source web application that allows you to create and share documents that contain live code, equations, visualizations, and narrative text.",
    "description": "Jupyter Notebook is an open-source web application that allows you to create and share documents that contain live code, equations, visualizations, and narrative text.",
@@ -5611,7 +5611,7 @@
    "env": []
   },
   {
-   "id": "coolify-keycloak-with-postgres",
+   "id": "keycloak-with-postgres",
    "name": "Keycloak With Postgres",
    "tagline": "Keycloak is an open-source Identity and Access Management tool.",
    "description": "Keycloak is an open-source Identity and Access Management tool.",
@@ -5649,7 +5649,7 @@
    ]
   },
   {
-   "id": "coolify-kuzzle",
+   "id": "kuzzle",
    "name": "Kuzzle",
    "tagline": "Kuzzle is a generic backend offering the basic building blocks common to every application.",
    "description": "Kuzzle is a generic backend offering the basic building blocks common to every application.",
@@ -5687,7 +5687,7 @@
    ]
   },
   {
-   "id": "coolify-langflow",
+   "id": "langflow",
    "name": "Langflow",
    "tagline": "Langflow is an open-source, Python-based, customizable framework for building AI applications.",
    "description": "Langflow is an open-source, Python-based, customizable framework for building AI applications.",
@@ -5713,7 +5713,7 @@
    ]
   },
   {
-   "id": "coolify-libreoffice",
+   "id": "libreoffice",
    "name": "Libreoffice",
    "tagline": "LibreOffice is a free and powerful office suite.",
    "description": "LibreOffice is a free and powerful office suite.",
@@ -5743,7 +5743,7 @@
    ]
   },
   {
-   "id": "coolify-linkding-plus",
+   "id": "linkding-plus",
    "name": "Linkding Plus",
    "tagline": "A self-hosted bookmark manager designed to be minimal, fast, and easy to set up. (Includes feature for archiving websites as HTML snapshots)",
    "description": "A self-hosted bookmark manager designed to be minimal, fast, and easy to set up. (Includes feature for archiving websites as HTML snapshots)",
@@ -5760,7 +5760,7 @@
    "env": []
   },
   {
-   "id": "coolify-mage-ai",
+   "id": "mage-ai",
    "name": "Mage Ai",
    "tagline": "Build, run, and manage data pipelines for integrating and transforming data.",
    "description": "Build, run, and manage data pipelines for integrating and transforming data.",
@@ -5777,7 +5777,7 @@
    "env": []
   },
   {
-   "id": "coolify-mediawiki",
+   "id": "mediawiki",
    "name": "Mediawiki",
    "tagline": "MediaWiki is a collaboration and documentation platform brought to you by a vibrant community.",
    "description": "MediaWiki is a collaboration and documentation platform brought to you by a vibrant community.",
@@ -5794,7 +5794,7 @@
    "env": []
   },
   {
-   "id": "coolify-mindsdb",
+   "id": "mindsdb",
    "name": "Mindsdb",
    "tagline": "MindsDB is the platform for building AI from enterprise data, enabling smarter organizations.",
    "description": "MindsDB is the platform for building AI from enterprise data, enabling smarter organizations.",
@@ -5836,7 +5836,7 @@
    ]
   },
   {
-   "id": "coolify-moodle",
+   "id": "moodle",
    "name": "Moodle",
    "tagline": "Moodle is the world’s most customisable and trusted eLearning solution that empowers educators to improve our world.",
    "description": "Moodle is the world’s most customisable and trusted eLearning solution that empowers educators to improve our world.",
@@ -5862,7 +5862,7 @@
    ]
   },
   {
-   "id": "coolify-n8n-with-postgresql",
+   "id": "n8n-with-postgresql",
    "name": "N8n With Postgresql",
    "tagline": "n8n is an extendable workflow automation tool.",
    "description": "n8n is an extendable workflow automation tool.",
@@ -5928,7 +5928,7 @@
    ]
   },
   {
-   "id": "coolify-next-image-transformation",
+   "id": "next-image-transformation",
    "name": "Next Image Transformation",
    "tagline": "Drop-in replacement for Vercel's Nextjs image optimization service.",
    "description": "Drop-in replacement for Vercel's Nextjs image optimization service.",
@@ -5954,7 +5954,7 @@
    ]
   },
   {
-   "id": "coolify-nextcloud-with-postgres",
+   "id": "nextcloud-with-postgres",
    "name": "Nextcloud With Postgres",
    "tagline": "NextCloud is a self-hosted, open-source platform that provides file storage, collaboration, and communication tools for seamless data management.",
    "description": "NextCloud is a self-hosted, open-source platform that provides file storage, collaboration, and communication tools for seamless data management.",
@@ -5980,7 +5980,7 @@
    ]
   },
   {
-   "id": "coolify-nitropage-with-postgresql",
+   "id": "nitropage-with-postgresql",
    "name": "Nitropage With Postgresql",
    "tagline": "Nitropage is an extensible, visual website builder, offering a growing library of versatile building blocks, focal-point image cropping and sovereign font management.",
    "description": "Nitropage is an extensible, visual website builder, offering a growing library of versatile building blocks, focal-point image cropping and sovereign font management.",
@@ -6002,7 +6002,7 @@
    ]
   },
   {
-   "id": "coolify-nocobase",
+   "id": "nocobase",
    "name": "Nocobase",
    "tagline": "NocoBase is the most extensible AI-powered no-code/low-code platform.",
    "description": "NocoBase is the most extensible AI-powered no-code/low-code platform.",
@@ -6024,7 +6024,7 @@
    ]
   },
   {
-   "id": "coolify-observium",
+   "id": "observium",
    "name": "Observium",
    "tagline": "Observium is a comprehensive network monitoring platform designed to deliver powerful monitoring capabilities, combined with an elegant and intuitive user interface.",
    "description": "Observium is a comprehensive network monitoring platform designed to deliver powerful monitoring capabilities, combined with an elegant and intuitive user interface.",
@@ -6050,7 +6050,7 @@
    ]
   },
   {
-   "id": "coolify-odoo",
+   "id": "odoo",
    "name": "Odoo",
    "tagline": "Odoo is a suite of open-source business apps that cover all your company needs.",
    "description": "Odoo is a suite of open-source business apps that cover all your company needs.",
@@ -6067,7 +6067,7 @@
    "env": []
   },
   {
-   "id": "coolify-onedev",
+   "id": "onedev",
    "name": "Onedev",
    "tagline": "Git server with CI/CD, kanban, and packages. Seamless integration. Unparalleled experience.",
    "description": "Git server with CI/CD, kanban, and packages. Seamless integration. Unparalleled experience.",
@@ -6097,7 +6097,7 @@
    ]
   },
   {
-   "id": "coolify-open-archiver",
+   "id": "open-archiver",
    "name": "Open Archiver",
    "tagline": "A self-hosted, open-source email archiving solution with full-text search capability.",
    "description": "A self-hosted, open-source email archiving solution with full-text search capability.",
@@ -6163,7 +6163,7 @@
    ]
   },
   {
-   "id": "coolify-openobserve",
+   "id": "openobserve",
    "name": "Openobserve",
    "tagline": "Cloud-native observability platform for logs, metrics, traces, RUM, errors and session replays — a 140x cheaper alternative to Elasticsearch, Splunk and Datadog.",
    "description": "Cloud-native observability platform for logs, metrics, traces, RUM, errors and session replays — a 140x cheaper alternative to Elasticsearch, Splunk and Datadog.",
@@ -6193,7 +6193,7 @@
    ]
   },
   {
-   "id": "coolify-openwa",
+   "id": "openwa",
    "name": "Openwa",
    "tagline": "Free, open source, self-hosted WhatsApp API gateway with bundled dashboard.",
    "description": "Free, open source, self-hosted WhatsApp API gateway with bundled dashboard.",
@@ -6231,7 +6231,7 @@
    ]
   },
   {
-   "id": "coolify-owncloud",
+   "id": "owncloud",
    "name": "Owncloud",
    "tagline": "OwnCloud with Open Web UI integrates file management with a powerful, user-friendly interface.",
    "description": "OwnCloud with Open Web UI integrates file management with a powerful, user-friendly interface.",
@@ -6261,7 +6261,7 @@
    ]
   },
   {
-   "id": "coolify-paymenter",
+   "id": "paymenter",
    "name": "Paymenter",
    "tagline": "Open-Source Billing, Built for Hosting",
    "description": "Open-Source Billing, Built for Hosting",
@@ -6283,7 +6283,7 @@
    ]
   },
   {
-   "id": "coolify-penpot",
+   "id": "penpot",
    "name": "Penpot",
    "tagline": "Penpot is the first Open Source design and prototyping platform for product teams.",
    "description": "Penpot is the first Open Source design and prototyping platform for product teams.",
@@ -6349,7 +6349,7 @@
    ]
   },
   {
-   "id": "coolify-plunk",
+   "id": "plunk",
    "name": "Plunk",
    "tagline": "Plunk, The Open-Source Email Platform for AWS",
    "description": "Plunk, The Open-Source Email Platform for AWS",
@@ -6375,7 +6375,7 @@
    ]
   },
   {
-   "id": "coolify-pocket-id",
+   "id": "pocket-id",
    "name": "Pocket Id",
    "tagline": "A simple and secure OIDC provider with passkey authentication",
    "description": "A simple and secure OIDC provider with passkey authentication",
@@ -6429,7 +6429,7 @@
    ]
   },
   {
-   "id": "coolify-pydio-cells",
+   "id": "pydio-cells",
    "name": "Pydio Cells",
    "tagline": "High-performance large file sharing, native no-code automation, and a collaboration-centric architecture that simplifies access control without compromising security or compliance.",
    "description": "High-performance large file sharing, native no-code automation, and a collaboration-centric architecture that simplifies access control without compromising security or compliance.",
@@ -6451,7 +6451,7 @@
    ]
   },
   {
-   "id": "coolify-rivet-engine",
+   "id": "rivet-engine",
    "name": "Rivet Engine",
    "tagline": "Build and scale stateful workloads with long-lived processes",
    "description": "Build and scale stateful workloads with long-lived processes",
@@ -6468,7 +6468,7 @@
    "env": []
   },
   {
-   "id": "coolify-siyuan",
+   "id": "siyuan",
    "name": "Siyuan",
    "tagline": "A privacy-first, self-hosted, fully open source personal knowledge management software, written in typescript and golang.",
    "description": "A privacy-first, self-hosted, fully open source personal knowledge management software, written in typescript and golang.",
@@ -6490,7 +6490,7 @@
    ]
   },
   {
-   "id": "coolify-snapdrop",
+   "id": "snapdrop",
    "name": "Snapdrop",
    "tagline": "A self-hosted file-sharing service for secure and convenient file transfers, whether on a local network or the internet.",
    "description": "A self-hosted file-sharing service for secure and convenient file transfers, whether on a local network or the internet.",
@@ -6507,7 +6507,7 @@
    "env": []
   },
   {
-   "id": "coolify-spacebot",
+   "id": "spacebot",
    "name": "Spacebot",
    "tagline": "An agentic AI system with specialized processes for thinking, working, and remembering.",
    "description": "An agentic AI system with specialized processes for thinking, working, and remembering.",
@@ -6524,7 +6524,7 @@
    "env": []
   },
   {
-   "id": "coolify-statusnook",
+   "id": "statusnook",
    "name": "Statusnook",
    "tagline": "Effortlessly deploy a status page and start monitoring endpoints in minutes",
    "description": "Effortlessly deploy a status page and start monitoring endpoints in minutes",
@@ -6541,7 +6541,7 @@
    "env": []
   },
   {
-   "id": "coolify-supertokens-with-mysql",
+   "id": "supertokens-with-mysql",
    "name": "Supertokens With Mysql",
    "tagline": "An open-source authentication solution that simplifies the implementation of secure user authentication and session management for web and mobile applications.",
    "description": "An open-source authentication solution that simplifies the implementation of secure user authentication and session management for web and mobile applications.",
@@ -6567,7 +6567,7 @@
    ]
   },
   {
-   "id": "coolify-sure",
+   "id": "sure",
    "name": "Sure",
    "tagline": "An all-in-one personal finance platform.",
    "description": "An all-in-one personal finance platform.",
@@ -6593,7 +6593,7 @@
    ]
   },
   {
-   "id": "coolify-termix",
+   "id": "termix",
    "name": "Termix",
    "tagline": "All-in-One SSH & Remote Desktop management app.",
    "description": "All-in-One SSH & Remote Desktop management app.",
@@ -6615,7 +6615,7 @@
    ]
   },
   {
-   "id": "coolify-trailbase",
+   "id": "trailbase",
    "name": "Trailbase",
    "tagline": "A blazingly fast Rust/SQLite/Wasmtime app server with type-safe APIs",
    "description": "A blazingly fast Rust/SQLite/Wasmtime app server with type-safe APIs",
@@ -6632,7 +6632,7 @@
    "env": []
   },
   {
-   "id": "coolify-uptime-kuma-with-mariadb",
+   "id": "uptime-kuma-with-mariadb",
    "name": "Uptime Kuma With Mariadb",
    "tagline": "Uptime Kuma is a monitoring tool for tracking the status and performance of your applications in real-time.",
    "description": "Uptime Kuma is a monitoring tool for tracking the status and performance of your applications in real-time.",
@@ -6658,7 +6658,7 @@
    ]
   },
   {
-   "id": "coolify-vvveb",
+   "id": "vvveb",
    "name": "Vvveb",
    "tagline": "Powerful and easy to use cms to build websites, blogs or ecommerce stores.",
    "description": "Powerful and easy to use cms to build websites, blogs or ecommerce stores.",
@@ -6675,7 +6675,7 @@
    "env": []
   },
   {
-   "id": "coolify-web-check",
+   "id": "web-check",
    "name": "Web Check",
    "tagline": "All-in-one OSINT tool for analysing any website",
    "description": "All-in-one OSINT tool for analysing any website",
@@ -6692,7 +6692,7 @@
    "env": []
   },
   {
-   "id": "coolify-wordpress-without-database",
+   "id": "wordpress-without-database",
    "name": "Wordpress Without Database",
    "tagline": "WordPress is open source software you can use to create a beautiful website, blog, or app.",
    "description": "WordPress is open source software you can use to create a beautiful website, blog, or app.",
@@ -6709,7 +6709,7 @@
    "env": []
   },
   {
-   "id": "coolify-yamtrack",
+   "id": "yamtrack",
    "name": "Yamtrack",
    "tagline": "Yamtrack is a self hosted media tracker for movies, tv shows, anime, manga, video games and books.",
    "description": "Yamtrack is a self hosted media tracker for movies, tv shows, anime, manga, video games and books.",
@@ -6735,7 +6735,7 @@
    ]
   },
   {
-   "id": "coolify-zipline",
+   "id": "zipline",
    "name": "Zipline",
    "tagline": "A ShareX/file upload server that is easy to use, packed with features, and with an easy setup!",
    "description": "A ShareX/file upload server that is easy to use, packed with features, and with an easy setup!",
@@ -6765,7 +6765,7 @@
    ]
   },
   {
-   "id": "coolify-affine",
+   "id": "affine",
    "name": "Affine",
    "tagline": "Affine is an open-source, all-in-one workspace and OS for knowledge management, a Notion/Miro alternative.",
    "description": "Affine is an open-source, all-in-one workspace and OS for knowledge management, a Notion/Miro alternative.",
@@ -6791,7 +6791,7 @@
    ]
   },
   {
-   "id": "coolify-elasticsearch-with-kibana",
+   "id": "elasticsearch-with-kibana",
    "name": "Elasticsearch With Kibana",
    "tagline": "Elastic + Kibana is a Free and Open Source Search, Monitoring, and Visualization Stack",
    "description": "Elastic + Kibana is a Free and Open Source Search, Monitoring, and Visualization Stack",
@@ -6813,7 +6813,7 @@
    ]
   },
   {
-   "id": "coolify-jean",
+   "id": "jean",
    "name": "Jean",
    "tagline": "Open-source desktop and server client for orchestrating AI coding agents.",
    "description": "Open-source desktop and server client for orchestrating AI coding agents.",
@@ -6863,7 +6863,7 @@
    ]
   },
   {
-   "id": "coolify-inngest",
+   "id": "inngest",
    "name": "Inngest",
    "tagline": "Durable workflow engine for background jobs, queues and scheduled tasks.",
    "description": "Durable workflow engine for background jobs, queues and scheduled tasks.",
@@ -6880,7 +6880,7 @@
    "env": []
   },
   {
-   "id": "coolify-martin",
+   "id": "martin",
    "name": "Martin",
    "tagline": "Martin is a tile server able to generate and serve vector tiles on the fly from large PostGIS databases, PMTiles (local or remote), and MBTiles files, allowing multiple tile sources to be dynamically combined into one.",
    "description": "Martin is a tile server able to generate and serve vector tiles on the fly from large PostGIS databases, PMTiles (local or remote), and MBTiles files, allowing multiple tile sources to be dynamically combined into one.",
@@ -6902,7 +6902,7 @@
    ]
   },
   {
-   "id": "coolify-pgbackweb",
+   "id": "pgbackweb",
    "name": "Pgbackweb",
    "tagline": "Effortless PostgreSQL backups with a user-friendly web interface!",
    "description": "Effortless PostgreSQL backups with a user-friendly web interface!",
@@ -6928,7 +6928,7 @@
    ]
   },
   {
-   "id": "coolify-drupal-with-postgresql",
+   "id": "drupal-with-postgresql",
    "name": "Drupal With Postgresql",
    "tagline": "Drupal is a free and open-source web content management system written in PHP and distributed under the GNU General Public License.",
    "description": "Drupal is a free and open-source web content management system written in PHP and distributed under the GNU General Public License.",
@@ -6945,7 +6945,7 @@
    "env": []
   },
   {
-   "id": "coolify-immich",
+   "id": "immich",
    "name": "Immich",
    "tagline": "Self-hosted photo and video management solution.",
    "description": "Self-hosted photo and video management solution.",
@@ -6979,7 +6979,7 @@
    ]
   },
   {
-   "id": "coolify-karakeep",
+   "id": "karakeep",
    "name": "Karakeep",
    "tagline": "A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search",
    "description": "A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search",
@@ -7001,7 +7001,7 @@
    ]
   },
   {
-   "id": "coolify-once-campfire",
+   "id": "once-campfire",
    "name": "Once Campfire",
    "tagline": "Super simple group chat, without a subscription.",
    "description": "Super simple group chat, without a subscription.",
@@ -7035,7 +7035,7 @@
    ]
   },
   {
-   "id": "coolify-redlib",
+   "id": "redlib",
    "name": "Redlib",
    "tagline": "An alternative private front-end to Reddit, with its origins in Libreddit.",
    "description": "An alternative private front-end to Reddit, with its origins in Libreddit.",
@@ -7101,7 +7101,7 @@
    ]
   },
   {
-   "id": "coolify-paperless",
+   "id": "paperless",
    "name": "Paperless",
    "tagline": "Paperless-ngx is a community-supported open-source document management system that transforms your physical documents into a searchable online archive so you can keep, well, less paper.",
    "description": "Paperless-ngx is a community-supported open-source document management system that transforms your physical documents into a searchable online archive so you can keep, well, less paper.",
@@ -7118,7 +7118,7 @@
    "env": []
   },
   {
-   "id": "coolify-sequin",
+   "id": "sequin",
    "name": "Sequin",
    "tagline": "The fastest Postgres change data capture",
    "description": "The fastest Postgres change data capture",
@@ -7152,7 +7152,7 @@
    ]
   },
   {
-   "id": "coolify-vault",
+   "id": "vault",
    "name": "Vault",
    "tagline": "HashiCorp Vault securely stores and controls access to secrets.",
    "description": "HashiCorp Vault securely stores and controls access to secrets.",
@@ -7174,7 +7174,7 @@
    ]
   },
   {
-   "id": "coolify-kimai",
+   "id": "kimai-with-mysql",
    "name": "Kimai",
    "tagline": "Open source time-tracking app.",
    "description": "Open source time-tracking app.",
@@ -7208,7 +7208,7 @@
    ]
   },
   {
-   "id": "coolify-matrix-synapse-with-postgresql",
+   "id": "matrix-synapse-with-postgresql",
    "name": "Matrix Synapse With Postgresql",
    "tagline": "Chat securely with your family, friends, community, or build great apps with Matrix!",
    "description": "Chat securely with your family, friends, community, or build great apps with Matrix!",
@@ -7238,7 +7238,7 @@
    ]
   },
   {
-   "id": "coolify-documenso",
+   "id": "documenso",
    "name": "Documenso",
    "tagline": "Document signing, finally open source",
    "description": "Document signing, finally open source",
@@ -7292,7 +7292,7 @@
    ]
   },
   {
-   "id": "coolify-matrix-synapse-with-sqlite",
+   "id": "matrix-synapse-with-sqlite",
    "name": "Matrix Synapse With Sqlite",
    "tagline": "Chat securely with your family, friends, community, or build great apps with Matrix!",
    "description": "Chat securely with your family, friends, community, or build great apps with Matrix!",
@@ -7318,7 +7318,7 @@
    ]
   },
   {
-   "id": "coolify-prefect",
+   "id": "prefect",
    "name": "Prefect",
    "tagline": "Prefect is an orchestration and observability platform that empowers developers to build and scale workflows quickly.",
    "description": "Prefect is an orchestration and observability platform that empowers developers to build and scale workflows quickly.",
@@ -7364,7 +7364,7 @@
    ]
   },
   {
-   "id": "coolify-bluesky-pds",
+   "id": "bluesky-pds",
    "name": "Bluesky Pds",
    "tagline": "Bluesky PDS (Personal Data Server)",
    "description": "Bluesky PDS (Personal Data Server)",
@@ -7418,7 +7418,7 @@
    ]
   },
   {
-   "id": "coolify-logto",
+   "id": "logto",
    "name": "Logto",
    "tagline": "A comprehensive identity solution covering both the front and backend, complete with pre-built infrastructure and enterprise-grade solutions.",
    "description": "A comprehensive identity solution covering both the front and backend, complete with pre-built infrastructure and enterprise-grade solutions.",
@@ -7440,7 +7440,7 @@
    ]
   },
   {
-   "id": "dokploy-alist",
+   "id": "alist",
    "name": "AList",
    "tagline": "ðŸ—‚ï¸A file list/WebDAV program that supports multiple storages, powered by Gin and Solidjs.",
    "description": "ðŸ—‚ï¸A file list/WebDAV program that supports multiple storages, powered by Gin and Solidjs.",
@@ -7457,7 +7457,7 @@
    "env": []
   },
   {
-   "id": "dokploy-healthchecks",
+   "id": "healthchecks",
    "name": "Healthchecks",
    "tagline": "Healthchecks is an open-source cron job and background task monitoring service that alerts you when your scheduled jobs fail to check in.",
    "description": "Healthchecks is an open-source cron job and background task monitoring service that alerts you when your scheduled jobs fail to check in. Registration is closed by default: create the first admin by running ./manage.py createsuperuser in the healthchecks container terminal.",
@@ -7474,7 +7474,7 @@
    "env": []
   },
   {
-   "id": "dokploy-dagu",
+   "id": "dagu",
    "name": "Dagu",
    "tagline": "Dagu is a self-contained workflow engine with a Web UI.",
    "description": "Dagu is a self-contained workflow engine with a Web UI. Schedule and orchestrate jobs as DAGs defined in declarative YAML, with no DBMS required.",
@@ -7491,7 +7491,7 @@
    "env": []
   },
   {
-   "id": "dokploy-9router",
+   "id": "9router-with-headroom",
    "name": "9Router",
    "tagline": "Self-hosted AI model router that rotates requests across 40+ providers with automatic fallback, exposing an OpenAI-compatible endpoint for c",
    "description": "Self-hosted AI model router that rotates requests across 40+ providers with automatic fallback, exposing an OpenAI-compatible endpoint for coding agents.",
@@ -7508,7 +7508,7 @@
    "env": []
   },
   {
-   "id": "dokploy-dolibarr",
+   "id": "dolibarr-alt",
    "name": "Dolibarr",
    "tagline": "Dolibarr ERP & CRM is a modern software package that helps manage your organization's activities (contacts, quotes, invoices, orders, stocks",
    "description": "Dolibarr ERP & CRM is a modern software package that helps manage your organization's activities (contacts, quotes, invoices, orders, stocks, agenda, human resources, ecm, manufacturing).",
@@ -7525,7 +7525,7 @@
    "env": []
   },
   {
-   "id": "dokploy-graylog",
+   "id": "graylog",
    "name": "Graylog",
    "tagline": "Graylog Open collects, indexes, and searches logs, with dashboards and alerts.",
    "description": "Graylog Open collects, indexes, and searches logs, with dashboards and alerts. Includes MongoDB and OpenSearch.",
@@ -7542,7 +7542,7 @@
    "env": []
   },
   {
-   "id": "dokploy-kimai",
+   "id": "kimai-with-mariadb",
    "name": "Kimai",
    "tagline": "Kimai is a time-tracking app for freelancers and teams.",
    "description": "Kimai is a time-tracking app for freelancers and teams. Self-host it on your own server with Dokploy, which deploys Kimai as a Docker Compose service in a few clicks.",
@@ -7568,7 +7568,7 @@
    ]
   },
   {
-   "id": "dokploy-meilisearch",
+   "id": "meilisearch-stack",
    "name": "Meilisearch",
    "tagline": "Meilisearch is a free and open-source search engine that allows you to easily add search functionality to your web applications.",
    "description": "Meilisearch is a free and open-source search engine that allows you to easily add search functionality to your web applications.",
@@ -7585,7 +7585,7 @@
    "env": []
   },
   {
-   "id": "dokploy-miniflux",
+   "id": "miniflux-alt",
    "name": "Miniflux",
    "tagline": "Miniflux is a minimalist and opinionated feed reader for self-hosted RSS and Atom subscriptions.",
    "description": "Miniflux is a minimalist and opinionated feed reader for self-hosted RSS and Atom subscriptions.",
@@ -7602,7 +7602,7 @@
    "env": []
   },
   {
-   "id": "dokploy-openobserve",
+   "id": "openobserve-alt",
    "name": "Openobserve",
    "tagline": "OpenObserve (O2) is a cloud-native observability platform that unifies logs, metrics, and traces into one solution.",
    "description": "OpenObserve (O2) is a cloud-native observability platform that unifies logs, metrics, and traces into one solution.",
@@ -7619,7 +7619,7 @@
    "env": []
   },
   {
-   "id": "dokploy-ponos",
+   "id": "ponos",
    "name": "Ponos",
    "tagline": "A harness around Claude Code that runs your tasks — code or not — from Notion or its own board: a ticket comes back as a pull request on Git",
    "description": "A harness around Claude Code that runs your tasks — code or not — from Notion or its own board: a ticket comes back as a pull request on GitHub, a text, an action carried out or a post, and nothing ships until you say yes. Web console, Telegram and Slack.",
@@ -7636,7 +7636,7 @@
    "env": []
   },
   {
-   "id": "dokploy-privatepaste",
+   "id": "privatepaste",
    "name": "PrivatePaste",
    "tagline": "Self-hosted clipboard sync: copy on one device, paste on your others, with an encrypted, searchable history and apps for Windows, macOS, Lin",
    "description": "Self-hosted clipboard sync: copy on one device, paste on your others, with an encrypted, searchable history and apps for Windows, macOS, Linux and Android.",
@@ -7653,7 +7653,7 @@
    "env": []
   },
   {
-   "id": "dokploy-typesense",
+   "id": "typesense-stack",
    "name": "Typesense",
    "tagline": "Typesense is a fast, open-source search engine for building modern search experiences.",
    "description": "Typesense is a fast, open-source search engine for building modern search experiences.",
@@ -7670,7 +7670,7 @@
    "env": []
   },
   {
-   "id": "dokploy-flatnotes-totp",
+   "id": "flatnotes-totp",
    "name": "Flatnotes (TOTP)",
    "tagline": "Flatnotes with TOTP authentication enabled (username + password + one-time passcode).",
    "description": "Flatnotes with TOTP authentication enabled (username + password + one-time passcode).",
@@ -7687,7 +7687,7 @@
    "env": []
   },
   {
-   "id": "dokploy-omni-tools",
+   "id": "omni-tools",
    "name": "Omni-Tools",
    "tagline": "Omni-Tools is a collection of useful tools in a single self-hosted web application.",
    "description": "Omni-Tools is a collection of useful tools in a single self-hosted web application.",
@@ -7704,7 +7704,7 @@
    "env": []
   },
   {
-   "id": "dokploy-hortusfox",
+   "id": "hortusfox",
    "name": "HortusFox",
    "tagline": "HortusFox is an open source task and photo management app, designed for photographers and creatives to manage projects, tasks, and images ef",
    "description": "HortusFox is a self-hosted, collaborative plant manager: track your plants, their locations, care tasks and photos.",
@@ -7721,7 +7721,7 @@
    "env": []
   },
   {
-   "id": "dokploy-mazanoke",
+   "id": "mazanoke",
    "name": "MAZANOKE",
    "tagline": "MAZANOKE is a modern, self-hosted image hosting and sharing platform.",
    "description": "MAZANOKE is an image optimizer that runs in your browser: compress and convert images without uploading them anywhere.",
@@ -7738,7 +7738,7 @@
    "env": []
   },
   {
-   "id": "dokploy-kokoro-web",
+   "id": "kokoro-web",
    "name": "Kokoro Web",
    "tagline": "Kokoro Web provides an interface for text-to-speech using advanced AI voice synthesis.",
    "description": "Kokoro Web provides an interface for text-to-speech using advanced AI voice synthesis. It allows model caching and API integration with authentication.",
@@ -7755,7 +7755,7 @@
    "env": []
   },
   {
-   "id": "dokploy-cut",
+   "id": "cut",
    "name": "Cut",
    "tagline": "A tiny, self-hosted URL shortener — short links that are entirely yours, with per-link passwords, expiries, and click limits.",
    "description": "A tiny, self-hosted URL shortener — short links that are entirely yours, with per-link passwords, expiries, and click limits.",
@@ -7772,7 +7772,7 @@
    "env": []
   },
   {
-   "id": "dokploy-rustrak",
+   "id": "rustrak",
    "name": "Rustrak",
    "tagline": "Self-hosted error tracking compatible with Sentry SDKs.",
    "description": "Self-hosted error tracking compatible with Sentry SDKs. Server only, written in Rust: 32 MB of memory at idle, with SQLite storage. No external database required.",

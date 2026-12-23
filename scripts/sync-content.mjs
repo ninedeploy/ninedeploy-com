@@ -12,6 +12,7 @@ const files = ["package.json", "apps/server/src/templates/registry.json", "CHANG
 const downloaded = await Promise.all(files.map((file) => source.read(file)));
 const [pkgBytes, registryBytes, changelogBytes, installerBytes, toolsBytes, specToolsBytes, schemaBytes] = downloaded;
 const pkg = JSON.parse(pkgBytes.toString("utf8"));
+if (source.releaseTag && source.releaseTag !== `v${pkg.version}`) throw new Error("Release tag and package version disagree");
 const registry = JSON.parse(registryBytes.toString("utf8"));
 const installerSha256 = validateInstaller(installerBytes);
 if (!/^\d+\.\d+\.\d+$/.test(pkg.version) || !registry.templates?.length) throw new Error("Invalid upstream product metadata");

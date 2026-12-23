@@ -12,7 +12,7 @@ async function download(url) {
   return Buffer.from(await response.arrayBuffer());
 }
 
-// Resolve main once: every generated file and the installer use the same commit.
+// Resolve the published release once for both the content and the installer.
 export async function openUpstream(localPath) {
   if (localPath) {
     const walk = async (dir) => (await Promise.all((await readdir(join(localPath, dir), { withFileTypes: true })).map(async entry => {
@@ -21,12 +21,15 @@ export async function openUpstream(localPath) {
     }))).flat();
     return { ref: null, read: (file) => readFile(join(localPath, file)), documents: async () => ['README.md', 'ARCHITECTURE.md', ...(await walk('docs')).filter(path => path.endsWith('.md'))] };
   }
-  const requestedRef = process.env.NINEDEPLOY_REF || "main";
+  const releaseTag = process.env.NINEDEPLOY_REF ? null :
+    JSON.parse((await download(`https://api.github.com/repos/${repository}/releases/latest`)).toString("utf8")).tag_name;
+  if (!process.env.NINEDEPLOY_REF && !/^v\d+\.\d+\.\d+$/.test(releaseTag)) throw new Error("Invalid NineDeploy release tag");
+  const requestedRef = process.env.NINEDEPLOY_REF || releaseTag;
   const commit = /^[a-f0-9]{40}$/i.test(requestedRef)
     ? requestedRef
     : JSON.parse((await download(`https://api.github.com/repos/${repository}/commits/${encodeURIComponent(requestedRef)}`)).toString("utf8")).sha;
   if (!/^[a-f0-9]{40}$/i.test(commit)) throw new Error("GitHub did not return a commit SHA");
-  return { ref: commit, read: (file) => download(`https://raw.githubusercontent.com/${repository}/${commit}/${file}`), documents: async () => {
+  return { ref: commit, releaseTag, read: (file) => download(`https://raw.githubusercontent.com/${repository}/${commit}/${file}`), documents: async () => {
     const tree = JSON.parse((await download(`https://api.github.com/repos/${repository}/git/trees/${commit}?recursive=1`)).toString('utf8'));
     if (tree.truncated || !tree.tree) throw new Error('Incomplete upstream document tree');
     return ['README.md', 'ARCHITECTURE.md', ...tree.tree.filter(entry => entry.type === 'blob' && entry.path.startsWith('docs/') && entry.path.endsWith('.md')).map(entry => entry.path)];
